@@ -1,0 +1,190 @@
+This is where the magic happens!  Once you've created a chart and added a couple of axes (or more).  It's time to draw something on it, and that's what the series does.  Formally speaking, a series ties 2 or more axes together and renders a graphic.
+
+#####[Constructor](#section-constructor)#####
+
+- [dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateFunction, stacked)](#constructor "dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateFunction, stacked)")
+
+#####[Properties](#section-properties)#####
+
+- [dimple.series.aggregate](#aggregate)
+- [dimple.series.barGap](#barGap)
+- [dimple.series.c](#c)
+- [dimple.series.categoryFields](#categoryFields)
+- [dimple.series.chart](#chart)
+- [dimple.series.lineWeight](#lineWeight)
+- [dimple.series.plot](#plot)
+- [dimple.series.shapes](#shapes)
+- [dimple.series.stacked](#stacked)
+- [dimple.series.x](#x)
+- [dimple.series.y](#y)
+- [dimple.series.z](#z)
+
+#####[Methods](#section-methods)#####
+
+- [dimple.series.addEventHandler(event, handler)](#addEventHandler)
+
+<a name="section-constructor"></a> 
+### Constructor ###
+
+<a name="constructor"></a>**dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateFunction, stacked)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Initialise the series object for a specific chart and some specific axes. While the series can be created using its constructor, it is advisable to use the factory method in the chart object ([addSeries](dimple.chart#wiki-addSeries)) as this will add it to the chart collection as well as constructing the object. And it will take care of some additional tasks such as mapping axes.
+
+- *chart (Required)*: The [dimple.chart](dimple.chart) object to which the series will be connected.  As well as the chart being passed here, it must also have this series in its [series](dimple.chart#wiki-series) collection.
+
+- *categoryFields (Required)*: If provided, a separate series will be provided for each distinct value given.  For example if adding a line series `... = new dimple.series(myChart, ["Brand"], x, y, null, null, dimple.plot.line, false);` each brand would be drawn as a separate line.  The following values are acceptable:
+
+    - Null: If set to null, a single series will be drawn aggregating all values.
+
+    - Array of string values: The string values must be field names from the data and a series will be created for every combination of their distinct values.  E.g. "Brand 1/Region 1", "Brand 1/Region 2", "Brand 2/Region 1"...
+    - Single element array: The string value may be a field name in the data, in which case it will behave like the array above, or it may be a different value in which case the null case will be used but the passed string will be used as the series name, allowing you to color different series independently.
+	
+- *xAxis (Required)*: The [axis](dimple.axis) used to determine the horizontal positioning of the datapoints in the series.  This must be an axis which belongs to the passed chart and has its position property set to "x".
+
+- *yAxis (Required)*: The [axis](dimple.axis) used to determine the horizontal positioning of the datapoints in the series.  This must be an axis which belongs to the passed chart and has its position property set to "y".
+
+- *zAxis (Optional)*: The [axis](dimple.axis) used to determine the scaling of the datapoints in certain types of series.  This must be an axis which belongs to the passed chart and has its position property set to "z".
+
+- *colorAxis (Optional)*: The [axis](dimple.axis) used to determine the dynamic coloring of the datapoints in a series.  This must be an axis which belongs to the passed chart and has its position property set to "c".
+
+- *plotFunction (Required)*: This should be one of the static objects from the [dimple.plot](dimple.plot) namespace.  This determines the way in which the series is rendered.
+
+- *aggregateFunction (Required)*: This should be one of the static objects from the [dimple.aggregateFunction](dimple.aggregateFunction) namespace.  This determines the way in which data values are aggregated when calculating the series.
+
+- *stacked (Required)*: It should be a boolean value indicating whether the series should stack up against a category axis, or whether it should calculate an independent value for each data point.
+
+
+Example:
+
+	// Add some axes
+	var x = myChart.addCategoryAxis("x", "Brand");
+	var y = myChart.addMeasureAxis("y", "Sales Volume");
+	// Add a bar series of average sales volume by brand
+	myChart.series.push(new dimple.series(myChart, ["Brand"], x, y, null, null, dimple.plot.bar, dimple.aggregateFunction.avg, true));
+
+<a name="section-properties"></a> 
+### Properties ###
+
+<a name="aggregate"></a>**dimple.series.aggregate** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This should be one of the static objects from the [dimple.aggregateFunction](dimple.aggregateFunction) namespace.  This determines the way in which data values are aggregated when calculating the series.
+
+Example:
+
+	// Set the series to calculate a mean value
+	mySeries.aggregate = dimple.aggregateFunction.avg;
+
+<a name="barGap"></a>**dimple.series.barGap** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This is a floating point number between 0 and 0.99 which determines the percentage of a bars allocated space on an ordinal axis which will be used for a gap.  Setting to 0 will leave no gap between bars while 0.99 will cause the bars to render as hairlines with large gaps.  The default is 0.4, meaning bars are 60% of the range band with a 40% gap between (20% on either side of each bar).
+
+Example:
+
+	// Set the series to render with equal gaps to bars 
+	mySeries.barGap = 0.5;
+
+<a name="c"></a>**dimple.series.c** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - The [axis](dimple.axis) used to determine the dynamic coloring of the datapoints in a series.  This must be an axis which belongs to the passed chart and has its position property set to "c".
+
+Example:
+
+	// Set the color axis of the series
+	var colorAxis = myChart.addColorAxis("Sales Volume");
+	mySeries.c = colorAxis;
+
+<a name="categoryFields"></a>**dimple.series.categoryFields** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Unlike the parameters in methods which set this value, using the property directly requires it to be set to either null or an array (it can be a single element array).  The following values are acceptable:
+
+-    Null: If set to null, a single series will be drawn aggregating all values.  The series will be named "All".  To override this use a single element string array below.
+	
+-    Array of string values: The string values must be field names from the data (except in the case below) and a series will be created for every combination of their distinct values.  E.g. "Brand 1/Region 1", "Brand 1/Region 2", "Brand 2/Region 1"...
+
+-    Single element string array: A single value may either be a field name in which case it will behave as above.  Alternatively it may be any other string value in which case it will behave as the Null case above but the series will be named according to the passed value.  This allows 2 "total" series to be colored differently if required (for example 2 series, one for min and one for max price could be independently colored).
+
+Example:
+
+	// Set the series to split by regions
+	mySeries.categoryFields = ["Region"];
+
+<a name="chart"></a>**dimple.series.chart** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - The [dimple.chart](dimple.chart) object to which the series will be connected.  This should be set by the constructor and is included here as a property in case you need a route back from a series to its parent.
+
+Example:
+
+	// Add a series to the chart object
+	var mySeries = myChart.addSeries("Brand", dimple.plot.bar);
+	// Get myChart via the series
+	console.log(mySeries.chart);
+
+<a name="lineWeight"></a>**dimple.series.lineWeight** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This is a numeric value used to determine the weight of the line in a line chart or area chart in pixels. By default this is set to 2 pixels.  This will not affect the outline weight of non-line type charts.
+
+Example:
+
+	// Set the series to render with heavy lines
+	mySeries.lineWeight = 5;
+
+<a name="plotFunction"></a>**dimple.series.plotFunction** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This should be one of the static objects from the [dimple.plot](dimple.plot) namespace.  This determines the way in which the series is rendered.
+
+Example:
+
+	// Set the series to render as an area chart
+	mySeries.plotFunction = dimple.plot.area;
+
+<a name="shapes"></a>**dimple.series.shapes** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Once the chart is drawn and this series is rendered, the shapes property will contain the svg elements allowing you to use standard javascript or [d3](http://d3js.org) to manipulate them.
+
+	// Add a series
+	var mySeries = myChart.addSeries("Brand", dimple.plot.bar);
+	myChart.draw();
+	// One way to boost sales...
+	mySeries.shapes.selectAll("rect").attr("transform", "translate(0, -100)");
+
+<a name="stacked"></a>**dimple.series.stacked** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This should be a boolean value indicating whether the series should stack up against a category axis, or whether it should calculate an independent value for each data point.
+
+Example:
+
+	// Set the series to stack values
+	mySeries.stacked = true;
+
+
+<a name="x"></a>**dimple.series.x** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - The [axis](dimple.axis) used to determine the horizontal positioning of the datapoints in the series.  This must be an axis which belongs to the passed chart and has its position property set to "x".
+
+Example:
+
+	// Set the x-axis of the series
+	var xAxis = myChart.addCategoryAxis("x", "Brand");
+	mySeries.x = xAxis;
+
+<a name="y"></a>**dimple.series.y** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - The [axis](dimple.axis) used to determine the horizontal positioning of the datapoints in the series.  This must be an axis which belongs to the passed chart and has its position property set to "y".
+
+Example:
+
+	// Set the y-axis of the series
+	var yAxis = myChart.addCategoryAxis("y", "Brand");
+	mySeries.y = yAxis;
+
+<a name="z"></a>**dimple.series.z** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - The [axis](dimple.axis) used to determine the scaling of the datapoints in certain types of series.  This must be an axis which belongs to the passed chart and has its position property set to "z".
+
+Example:
+
+	// Set the z-axis of the series
+	var yAxis = myChart.addMeasureAxis("z", "Sales Volume");
+	mySeries.z = zAxis;
+
+<a name="section-methods"></a>
+### Methods ###
+
+<a name="addEventHandler"></a>**dimple.chart.addEventHandler(event, handler)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axes/public/addEventHandler.js) - Provide a handler against an event.  A single event can be given multiple handlers however execution precedence cannot be guaranteed.  The event parameter is the event registered against all data points in the series.  The handler will be executed whenever any of them raise the specified event.  The parameters are as follows:
+
+- *event (Required)*: A string value indicating the mouse event to be handled.  This will handle any event handled by a d3 SVG object.  All possible values at time of writing are shown below, however any new ones will also be handled:
+	
+	- "click" - Raised when the user clicks and releases on an element in the series.
+	
+	- "mousedown" - Raised when the user clicks but has not yet released on an element in the series.
+	
+	- "mouseup" - Raised when the user releases their mouse button
+
+	- "mouseover (also accepts "mouseenter") - Raised once when the cursor moves into an element in the series.
+	
+	- "mousemove" - Raised whenever the cursor moves within an element in the series.
+	
+	- "mouseout" (also accepts "mouseleave") - Raised once when the cursor moves out of an element in the series.
+
+-	*handler (Required)*: A function handling the event about.  The first parameter of the function will receive a [dimple.eventArgs](dimple.eventArgs) object containing details about the user interaction.  The function can do anything you like, go wild!
+
+Example:
+
+	// Going wild with events
+	mySeries.addEventHandler("click", function (e) {
+		alert("Hey, you clicked " + e.seriesValue + ". Woooooo!");	
+	});

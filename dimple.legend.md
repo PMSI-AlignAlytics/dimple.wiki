@@ -1,0 +1,76 @@
+A legend object rendering a display of series values against colors.
+
+#####[Constructor](#section-constructor)#####
+
+- [dimple.legend(chart, x, y, width, height, horizontalAlign, series)](#constructor)
+
+#####[Properties](#section-properties)#####
+
+- [dimple.legend.chart](#chart)
+- [dimple.legend.height](#height)
+- [dimple.legend.horizontalAlign](#horizontalAlign)
+- [dimple.legend.series](#series)
+- [dimple.legend.shapes](#shapes)
+- [dimple.legend.width](#width)
+- [dimple.legend.x](#x)
+- [dimple.legend.y](#y)
+
+<a name="section-constructor"></a> 
+### Constructor ###
+
+<a name="constructor"></a>**dimple.legend(chart, x, y, width, height, horizontalAlign, series)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/legend/begin.js) - Initialise a legend.  A legend must have a chart passed into its constructor and it must also reside in this chart's [legends](dimple.chart#legends) property.  It is therefore advisable to use [chart.addLegend](dimple.chart#addLegend) rather than invoking the constructor directly - as it takes care of the double link.
+
+<a name="section-properties"></a>
+### Properties ###
+
+<a name="height"></a>**dimple.legend.height**: The maximum vertical bounds of the legend in pixels.  Any elements which fall outside this bound will not be rendered.
+
+Example:
+
+	// Set the legend to be 100 pixels high
+	myLegend.width = 100;
+
+<a name="horizontalAlign"></a>**dimple.legend.horizontalAlign**: Accepted values are "left" and "right". This sets the horizontal positioning of the elements within the bounds defined.  This does not affect individual legend entries, which will always render with the key on the left and the text on the right.  As all elements are sized to the widest, the left edges of each element will always align even if this is set to right.
+
+Example:
+
+	// Align the right edge of the legend to the x + width
+	myLegend.horizontalAlign = "right";
+
+<a name="series"></a>**dimple.legend.series**: One or more series to include in the legend.  By default all chart series will be included, however this allows you to pick particular ones.  If interacting directly with the property an array must be passed.
+
+Example:
+
+	// Align the right edge of the legend to the x + width
+	myLegend.series = [myFirstSeries, mySecondSeries];
+
+<a name="shapes"></a>**dimple.legend.shapes**: Once a legend is rendered via the chart's [draw](dimple.chart#draw) method, this will contain the svg shapes allowing further manipulation with standard javascript or [d3](http://d3js.org).
+
+Example:
+
+	// Change the legend font
+	var myLegend = myChart.addLegend(10, 10, 300, 200);
+	myChart.draw();
+	// Resize fonts	
+	myLegend.shapes.selectAll("text").style("font-size", "12px");
+
+<a name="width"></a>**dimple.legend.width**: The width in pixels of the legend's render area.  Elements in the legend will wrap if their width exceeds this bound.
+
+Example:
+
+	// Set the legend to be 200 pixels wide
+	myLegend.width = 200;
+
+<a name="x"></a>**dimple.legend.x**: The x co-ordinate in pixels for the upper left hand corner of the legend's render area. If [horizontalAlign](#horizontalAlign) is set to "left" the legend entries will align to this co-ordinate.
+
+Example:
+
+	// Set the legend to render 10 pixels from the left edge of the svg
+	myLegend.x = 10;
+
+<a name="y"></a>**dimple.legend.y**: The y co-ordinate in pixels for the upper left hand corner of the legend's render area.
+
+Example:
+
+	// Set the legend to render 10 pixels from the top edge of the svg
+	myLegend.y = 10;

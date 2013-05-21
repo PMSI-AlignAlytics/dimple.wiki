@@ -1,0 +1,440 @@
+This is the fundamental object in dimple.  If you have a dimple implementation which doesn't include it, you're doing something wrong - but don't worry, you came to the right place!
+
+#####[Constructor](#section-constructor)#####
+
+- [dimple.chart(svg, data)](#constructor)
+
+#####[Properties](#section-properties)#####
+
+- [dimple.chart.axes](#axes)
+- [dimple.chart.data](#data)
+- [dimple.chart.defaultColors](#defaultColors)
+- [dimple.chart.height](#height)
+- [dimple.chart.legends](#legends)
+- [dimple.chart.noFormats](#noFormats)
+- [dimple.chart.series](#series)
+- [dimple.chart.storyboard](#storyboard)
+- [dimple.chart.svg](#svg)
+- [dimple.chart.width](#width)
+- [dimple.chart.x](#x)
+- [dimple.chart.y](#y)
+
+#####[Methods](#section-methods)#####
+
+- [dimple.chart.addAxis(position, categoryFields, measure)](#addAxis)
+- [dimple.chart.addColorAxis(measure, colors)](#addColorAxis)
+- [dimple.chart.addLegend(x, y, width, height, horizontalAlign, series)](#addLegend)
+- [dimple.chart.addMeasureAxis(position, measure)](#addMeasureAxis)
+- [dimple.chart.addPctAxis(position, measure)](#addPctAxis)
+- [dimple.chart.addSeries(categoryFields, plotFunction, axes)](#addSeries)
+- [dimple.chart.assignColor(tag, fill, stroke, opacity)](#assignColor)
+- [dimple.chart.draw(duration)](#draw)
+- [dimple.chart.getColor(tag)](#getColor)
+- [dimple.chart.setBounds(x, y, width, height)](#setBounds)
+- [dimple.chart.setStoryboard(categoryFields, tickHandler)](#setStoryboard)
+
+
+<a name="section-constructor"></a> 
+### Constructor ###
+
+<a name="constructor"></a>**dimple.chart(svg, data)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - Initialise the chart with some data and an svg in which to render.
+
+- *svg (Required)*: The [svg](/mbostock/d3/wiki/SVG) in which to render.  The object passed will be assigned to the [svg property](#svg) and used to render the chart.  The bounds of the chart will also be initialised to fit inside this svg at the point at which the constructor is called.  Bounds can be overridden manually via the individual [x](#x), [y](#y), [width](#width) and [height](#height) properties or the [setBounds](#setBounds) method.
+
+- *data (Required)*: The data on which this chart will be based.  The object passed will be assigned to the [data property](#data). This must be a flat JSON table in which the rows are consistent and each field is a simple type.  It does not currently support nested objects.  The best way to get data in this format is using the [d3 data request methods](/mbostock/d3/wiki/Requests#convenience-methods).  
+
+Example:
+
+    // Get data from an external location and generate the chart when it returns
+    d3.json("MyAwesomeDataSource.json", function (data) {
+    	// Add an svg object to the body element
+    	var svg = dimple.newSvg("body", 1200, 800);
+    	// Create a new chart object based on this data and svg
+    	var myChart = new dimple.chart(svg, data);
+    	...
+    });
+
+<a name="section-properties"></a>
+### Properties ###
+
+<a name="axes"></a>**dimple.chart.axes** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A collection of [dimple.axis](dimple.axis) objects assigned to this chart.  This collection may contain as many axes as you wish, the first x axis will be rendered at the bottom of the chart, the second x axis at the top.  The first y axis at the left and the second y axis on the right.  Any further x or y axes will be hidden but may still be attached to series for positioning.  The best way to add axes to the collection is via one of the add axis methods such as [addCategoryAxis](#addCategoryAxis), [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis) or [addColorAxis](#addColorAxis).  This property is intended for accessing axes already added (however in most cases it is easier to assign the axis returned by the relevant add method to a variable).
+
+Example:
+
+	// Check the number of axes added before and after adding
+	console.log(myChart.axes.length); // Logs 0
+	myChart.addMeasureAxis("x", "Sales Volume");
+	console.log(myChart.axes.length); // Logs 1
+
+<a name="data"></a>**dimple.chart.data** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - The data on which this chart will be based.  This will be set by the constructor but can be changed via this property, for example when filtering and redrawing the chart. It must be a flat JSON table in which the rows are consistent and each field is a simple type.  It does not currently support nested objects.  The best way to get data in this format is using the [d3 data request methods](/mbostock/d3/wiki/Requests#convenience-methods) but it can be hard-coded JSON if you are just playing.  
+
+Example:
+
+	// Overwrite the initialised data with 4 rows of data.
+    myChart.data = [
+		{ "Brand":"Coolio", "Region":"Hipsville", "Sales Volume":1000 },
+		{ "Brand":"Uncoolio", "Region":"Hipsville", "Sales Volume":500 },
+		{ "Brand":"Coolio", "Region":"Dullsville", "Sales Volume":100 },
+		{ "Brand":"Uncoolio", "Region":"Dullsville", "Sales Volume":2000 }
+	];
+
+<a name="defaultColors"></a>**dimple.chart.defaultColors** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A collection of [dimple.color](dimple.color) objects.  These colors will be arbitrarily assigned to data values during the chart drawing.  Once all colors have been used, the first will be used again.  Once the chart has assigned a color to a particular data value, that value will receive the same color across all series.  More details on this are available [here](#assignColor).  This collection is exposed to allow users to assign their own funky color schemes and override the defaults.
+
+Example:
+
+	// 5.0 shades of grey
+	myChart.defaultColors = [
+		new dimple.color("#333333"),
+		new dimple.color("#666666"),
+		new dimple.color("#999999"),
+		new dimple.color("#BBBBBB"),
+		new dimple.color("#EEEEEE")
+	]; 
+
+<a name="height"></a>**dimple.chart.height** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - The height of the chart's plot area within the SVG object in pixels. This should be a positive number.  By default this is initialised at 80% of the SVG height.  Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. This can be set directly, or via the [setBounds](#setBounds) method.
+
+Example:
+
+	// Set the plot height to 800 pixels
+	myChart.height = 800;
+
+<a name="legends"></a>**dimple.chart.legends** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - An array of [dimple.legend](dimple.legend) objects to be rendered along with this chart when drawing.  It may be preferable to use the [addLegend](#addLegend) method to add elements into this array, it is provided to allow you to reference previously created legends in your calling code.  Manipulating this array before the chart [draw](#draw) method is called will affect the legend display.
+
+Example:
+
+	// Lets add a couple of legends
+	myChart.addLegend(10, 10, 500, 30, "left", myFirstSeries);
+	myChart.addLegend(10, 10, 500, 30, "right", mySecondSeries);
+	// On second thoughts I don't want that last one
+	myChart.legends.pop();
+
+<a name="noFormats"></a>**dimple.chart.noFormats** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A boolean property which must be set to either true or false.  By default this is set as false. To simplify your code dimple makes some decisions about style and applies these directly to the svg elements.  This allows it to do things like dynamic coloring or font sizing.  These can still be overridden in CSS using the `!Important` attribute, however if you want to use standard CSS to style your chart you can set `noFormats` to `true` and no style elements will be added.  Be warned, this will look pretty ugly if you don't add the CSS.
+
+Example:
+
+	// No formats please, CSS has got this covered.
+	myChart.noFormats = true;
+
+<a name="series"></a>**dimple.chart.series** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A collection of [dimple.series](dimple.series) objects assigned to this chart.  This collection may contain as many series as you wish using as many different plot types as required.  The series are drawn in the order defined in this array, so the first series elements may be overlapped by the second series elements.  This collection is provided for viewing series which have been added with the [addSeries](#addSeries) method.  However it may be modified directly to remove or move a series.
+
+Example:
+
+	// Add three series and remove the middle one using a standard JavaScript array operation
+	myChart.addSeries("Brand", dimple.plot.bar);
+	myChart.addSeries("Brand", dimple.plot.bubble);
+	myChart.addSeries("Brand", dimple.plot.line);
+	myChart.series.splice(1, 1);
+
+
+<a name="storyboard"></a>**dimple.chart.storyboard** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A [dimple.storyboard](dimple.storyboard) object which will automatically animate the chart across the values in a given dimension.  This can be set either directly with the storyboard [constructor](dimple.storyboard#wiki-constructor) or using the [setStoryboard](#setStoryboard) method. The recommended approach is to use [setStoryboard](#setStoryboard).
+
+Example using [setStoryboard](#setStoryboard):
+
+	// Construct and assign a storyboard using helper method
+	myChart.setStoryboard("Date");
+
+Example using [constructor](dimple.storyboard#wiki-constructor):
+
+	// Construct and assign a storyboard directly
+	myChart.storyboard = new dimple.storyboard(myChart, "Date");
+
+<a name="svg"></a>**dimple.chart.svg** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - The [svg](/mbostock/d3/wiki/SVG) in which to render.  This can be created using standard d3 methods or created with the dimple helper method [dimple.newSvg](dimple#wiki-newSvg).
+
+Example with standard d3:
+
+	// Adding the SVG element using standard d3
+	myChart.svg = d3.select("body")
+					.append("svg")
+						.attr("width", 1200)
+						.attr("height", 800);
+
+Example with dimple:
+
+	// Adding the SVG element using dimple
+	myChart.svg = dimple.newSvg("body", 1200, 800);
+
+<a name="width"></a>**dimple.chart.width** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - The width of the chart's plot area within the SVG object in pixels. This should be a positive number. By default this is initialised at 80% of the SVG width.  Please note, this is the bounds of the plot area, **not** all chart  components, some chart elements (such as axis text) will surround the plot area. This can be set directly, or via the [setBounds](#setBounds) method.
+
+Example:
+
+	// Set the plot width to 1200 pixels
+	myChart.width = 1200;
+
+<a name="x"></a>**dimple.chart.x** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - The horizontal position of the chart's plot area within the SVG object in pixels.  By default this is initialised at 10% of the SVG width. This should be a positive number.  Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. This can be set directly, or via the [setBounds](#setBounds) method.
+
+Example:
+
+	// Set the horizontal position of the plot 100 pixels from left of SVG
+	myChart.x = 100;
+
+<a name="y"></a>**dimple.chart.y** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - The vertical position of the chart's plot area within the SVG object in pixels. This should be a positive number.  By default this is initialised at 10% of the SVG height.  Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. This can be set directly, or via the [setBounds](#setBounds) method.
+
+Example:
+
+	// Set vertical position of the plot 100 pixels from top of SVG
+	myChart.y = 100;
+
+
+
+<a name="section-methods"></a>
+### Methods ###
+
+<a name="addAxis"></a>**dimple.chart.addAxis(position, categoryFields, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addAxis.js) - Add an axis to the chart.  This will insert a new axis object in the [axes](#axes) property.  It may be more simple to work with the helper methods [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addCategoryAxis](#addCategoryAxis) or [addColorAxis](#addColorAxis).
+
+- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+	
+	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
+	
+	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
+	
+	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot.bubble) plots.
+	
+	-	"c": This provides an axis for dynamically coloring a series based on a measure value.  This requires at least a measure to be set, and will often require the axis [colors](dimple.axis#wiki-colors) property to be set.  Adding a color axis is easier via the [addColorAxis](#addColorAxis) helper method. 
+
+- *categoryFields (Optional)*: Although the categoryFields and measure parameters are optional at least 1 must be provided. Either a single string value or an array of string values will be accepted for categoryFields. The following options are accepted values for categoryFields:
+	
+	-	Single string value: e.g. `.addAxis("x", "Brand", null)`.  This string value must be a field name from the data and its distinct values will be used to create an ordinal axis. E.g. "Brand 1", "Brand 2"...
+	
+	-	Array of two string values: e.g. `.addAxis("x", ["Brand", "Region"], null)`.  The string values should be field names in the data, and will create a clustered axis.  The first category will define the axis values, the second will provide the nested points.
+	
+	-	Null: e.g. `.addAxis("x", null, "Sales Volume")`.  If set to null, the measure must be provided.  This will create a linear numerical axis.
+
+- *measure (Optional)*: Although the categoryFields and measure parameters are optional at least 1 must be provided. Either null or a single string value will be accepted. The following options are accepted values for measure:
+	
+	-	Single string value: e.g. `.addAxis("x", null, "Sales Volume")`.  This string value must be a field name from the data.  If the field is numerical the values will be aggregated, otherwise a distinct count of values will be used.
+	
+	-	Null: e.g. `.addAxis("x", "Brand", null)`.  If set to null, the categoryFields parameter must be provided.  This will create an ordinal axis.
+
+- *returns ([dimple.axis](dimple.axis))*: The newly added axis.
+
+The other possible parameter combination not discussed above is to provide both categoryFields and a measure.  E.g. `.addAxis("x", "Brand", "Sales Volume")`. This will create a scaled ordinal axis for charts such as a [Mekko](http://d3simple.org/examples_viewer.html?id=bars_vertical_mekko).
+
+Example:
+
+	// Add a Brand ordinal axis on "x"
+	myChart.addAxis("x", "Brand", null);
+	// Add a Sales Volume linear numerical axis on "y"
+	myChart.addAxis("y", null, "Sales Volume");
+
+<a name="addColorAxis"></a>**dimple.chart.addColorAxis(measure, colors)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addColorAxis.js) - Add a color axis to the chart.  A color axis provides dynamic coloring for series.  The way that the colors are applied is determined by the colors parameter explained below.
+
+- *measure (Required)*: The field whose values will be used to allocate colors from a graded range.  The minimum field value will be allocated to the first color in the range, the maximum to the last color.  All other values will receive a graded color within the range.
+
+- *colors (Optional)*: The following values are accepted:
+
+	- Null/Undefined: e.g. `.addColorAxis("Sales Volume")`. Each series will be allocated a color as usual but the individual data point values will be graded from white based on the measure value. Minimum measure value will be white, maximum will receive its standard series color.
+
+	- Single color: e.g. `.addColorAxis("Sales Volume", "#FF0000")`. Each series will be allocated a color as usual but the individual data point values will be graded from the provided color based on the measure value. In this example the minimum sales volume value will be red ("#FF0000") and the maximum will recieve its standard series color.
+
+	- Color array: e.g. `.addColorAxis("Sales Volume", ["#FF0000", "#00FF00", "#0000FF"])`. All colors are distributed across the value range and elements colored based on their value's position in this line. E.g. in the example above, if Sales Volume ranged from 0 to 100 an element with a Sales Volume of 60 would be graded at 20% of the color change between "#00FF00" and "#0000FF" (which incidentally is #00CC32").
+
+- *returns ([dimple.axis](dimple.axis))*: The newly added axis.
+
+Example:
+
+	// Create a Red, Amber, Green scale on Sales Volume using slightly muted colors
+	myChart.addColorAxis("Sales Volume", ["#DA9694", "#FABF8F", "#C4D79B"])
+
+<a name="addCategoryAxis"></a>**dimple.chart.addCategoryAxis(position, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addCategoryAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and one or two categoryFields and creates an ordinal axis for the given field(s).
+
+- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+	
+	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
+	
+	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
+
+- *categoryFields (Required)*: Either a single string value or an array of string values will be accepted for categoryFields. The following options are accepted values for categoryFields:
+	
+	-	Single string value: e.g. `.addCategoryAxis("x", "Brand")`.  This string value must be a field name from the data and its distinct values will be used to create an ordinal axis. E.g. "Brand 1", "Brand 2"...
+	
+	-	Array of two string values: e.g. `.addCategoryAxis("x", ["Brand", "Region"])`.  The string values must be field names from the data creating a clustered axis with the first dimension providing the axis alues and the second providing the clusters within.
+
+- *returns ([dimple.axis](dimple.axis))*: The newly added axis.
+
+Example:
+
+	// Add an ordinal axis for Brand/Region combinations on x 
+	myChart.addCategoryAxis("x", ["Brand", "Region"]);
+	// Add an ordinal axis for Brands on y
+	myChart.addCategoryAxis("y", "Brand");
+
+<a name="addLegend"></a>**dimple.chart.addLegend(x, y, width, height, horizontalAlign, series)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addLegend.js) - Method for defining legend(s) to be drawn with this chart.  A legend takes one or more series and renders the color mappings to a given area in the svg.
+
+- *x (Required)*: The x co-ordinate in pixels for the upper left hand corner of the legend's render area.
+
+- *y (Required)*: The y co-ordinate in pixels for the upper left hand corner of the legend's render area.
+
+- *width (Required)*: The width in pixels of the area.  Elements in the legend will wrap if their width exceeds this bound.
+
+- *height (Required)*: The maximum vertical bounds of the legend in pixels.  Any elements which fall outside this bound will not be rendered.
+
+- *horizontalAlign (Optional)*: Accepted values are "left" and "right", default is "left". The horizontal positioning of the elements within the bounds defined.  This does not affect individual legend entries, which will always render with the key on the left and the text on the right.  As all elements are sized to the widest, the left edges of each element will always align even if this is set to right.
+
+- *series (Optional)*: One or more series to include in the legend.  By default all chart series will be included, however this allows you to pick particular ones.  Accepts either a single [dimple.series](dimple.series) or an array of [dimple.series](dimple.series) objects.
+
+Example:
+
+	// Add some series
+	var bars = myChart.addSeries("Brand", dimple.plot.bar);
+	var lines = myChart.addSeries("Channel", dimple.plot.line);
+	var bubbles = myChart.addSeries("Region", dimple.plot.bubble);
+	// Draw a legend for channels and regions only
+	myChart.addLegend(10, 10, 500, 30, "left", [lines, bubbles])
+
+<a name="addMeasureAxis"></a>**dimple.chart.addMeasureAxis(position, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addMeasureAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and a measure and creates a linear numerical axis for the given measure field.
+
+- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+	
+	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
+	
+	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
+	
+	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot#wiki-bubble) plots.
+
+- *measure (Required)*: This should be a field name from the data.  If the field contains numerical values they will be aggregated, if it contains any non-numeric values the distinct count of values will be used.
+
+- *returns ([dimple.axis](dimple.axis))*: The newly added axis.
+
+Example:
+
+	// Add an x axis for summing sales volume
+	myChart.addMeasureAxis("x", "Sales Volume");
+	// Add a y axis for counting distinct brands
+	myChart.addMeasureAxis("y", "Brand");
+
+<a name="addPctAxis"></a>**dimple.chart.addPctAxis(position, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addPctAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and a measure and creates a proportional numerical axis for the given measure field.  Equivalent to using [addMeasureAxis](#addMeasureAxis) and setting the [showPercent](dimple.axis#wiki-showPercent) property of the axis to true.
+
+- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+	
+	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
+	
+	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
+	
+	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot#wiki-bubble) plots.
+
+- *measure (Required)*: This should be a field name from the data.  If the field contains numerical values they will be aggregated, if it contains any non-numeric values the distinct count of values will be used.
+
+- *returns ([dimple.axis](dimple.axis))*: The newly added axis.
+
+Example:
+
+	// Create a bar chart showing brand shares of region
+	myChart.addCategoryAxis("x", "Region");
+	myChart.addPctAxis("y", "Sales Volume");
+	myChart.addSeries("Brand", dimple.plot.bar);
+
+<a name="addSeries"></a>**dimple.chart.addSeries(categoryFields, plotFunction, axes)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addSeries.js) - Create a new [series](dimple.series) object and add to the chart's [series property](#series), which connects axes together and uses the passed plot function to render on the chart.  The order in which series are added will determine the order they are drawn, therefore a series may fall behind any future ones.
+
+- *categoryFields (Optional)*: The categories by which to disaggregate the series.  The following value types are accepted:
+
+    - Null/Undefined: e.g. `.addSeries(null, dimple.plot.bar)`. Setting the categories to null means no disaggregation is applied apart from the axis disaggregation. E.g. this would be used with a category and a measure axis to create a non-stacked, standard bar chart. 
+	
+    - Single String Value: e.g. `.addSeries("Brand", dimple.plot.bar)`. Splits the series by the given categories values.  So this would stack the bars by brand values.  If the passed value is not a field name from the data it will be used like the null case above but named with the passed value (meaning it receives a color mapped to this value)
+	
+    - Array of String Values: e.g. `.addSeries(["Region", "Brand"], dimple.plot.bar)`. Splits the series by the distinct combinations of the category values.  So this would stack the bars by all region/brand combinations. If the passed value is a single element array which is not a field name from the data it will be used like the null case above but named with the passed value (meaning it receives a color mapped to this value)
+
+- *plotFunction (Optional)*: Defaults to [dimple.plot.bubble](dimple.plot#wiki-bubble), this accepts a plot object matching a specific format.  If you want to provide a custom plot function object please see the structure defined for the objects in the [dimple.plot](dimple.plot) object. Generally this will be a predefined object:
+	-  [dimple.plot.bubble](dimple.plot#wiki-bubble) - Draws circles to make a bubble/lollipop series depending on the axes.
+
+	-  [dimple.plot.bar](dimple.plot#wiki-bar) - Draws rectangles to make a bar/column/mekko series depending on the axes.
+
+	-  [dimple.plot.line](dimple.plot#wiki-line) - Draws a line series.
+
+	-  [dimple.plot.area](dimple.plot#wiki-area) - Draws a stacked line series with a filled area below the line.
+
+- *axes (Optional)*: Accepts the following value types:
+
+	- Null/Undefined: e.g. `.addSeries("Brand", dimple.plot.bar)` or `.addSeries("Brand", dimple.plot.bar, null)`. Setting the axes to null will mean that the first axis of every type is assigned to the series.  This means this parameter can be safely ignored for standard charts with a single x and single y axis.
+	
+	- Array of axis objects: Assigns specific axes to different series.  This is required where for example multiple y axes are used, see example below.
+
+- *returns ([dimple.series](dimple.series))*: The newly added series.
+
+Example:
+
+	// Create a chart of brands by region with bars on one y axis and a line on a second
+	var x = myChart.addCategoryAxis("x", "Region");
+	var y1 = myChart.addMeasureAxis("y", "Sales Volume");
+	var y2 = myChart.addMeasureAxis("y", "Price");
+	myChart.addSeries("Brand", dimple.plot.bar, [x, y1]);
+	myChart.addSeries("Brand", dimple.plot.line, [x, y2]);
+
+<a name="assignColor"></a>**dimple.chart.assignColor(tag, fill, stroke, opacity)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/assignColor.js) - Associate a specific color with a passed string value.  Setting this against a series value will cause any series using that value to color with the given fill and stroke.  The only exception to this is where the series is also under the influence of a color axis.
+
+- *tag (Required)*: A string value against which to assign the passed color.  To associate the color with elements on the chart this should be the series value (e.g. if drawing a series of bars for each day of the week, assigning a color to the "Wednesday" tag would cause that item to be specifically colored).
+
+- *fill (Required)*: A color string with which to fill the series points matching the passed tag.  This can be any standard web color string.  e.g. "white", "#FFFFFF", "rgb(255, 255, 255)" or "argb(0, 255, 255, 255)" will all render as white. 
+
+- *stroke (Optional)*: By default the value passed for fill will be darkened and assigned to stroke. Accepts a color string with which to draw the outline for series points matching the passed tag.  This can be any standard web color string.  e.g. "white", "#FFFFFF", "rgb(255, 255, 255)" or "argb(0, 255, 255, 255)" will all render as white. 
+
+- *opacity (Optional)*: By default the color will be opaque however this allows you to configure transparency.   Values must range from 0 (fully transparent) to 1 (fully opaque).
+
+- *returns ([dimple.color](dimple.color))*: The newly assigned color.
+
+Example:
+
+	// Draw a bar chart and highlight the Coolio brand with a red fill and black outline
+	var myChart = new dimple.chart(svg, data);
+	myChart.addCategoryAxis("x", "Region");
+	myChart.addMeasureAxis("y", "Sales Volume");
+	myChart.addSeries("Brand", dimple.plot.bar);
+	myChart.assignColor("Coolio", "red", "black", 1);
+	myChart.draw();
+
+<a name="draw"></a>**dimple.chart.draw(duration)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/draw.js) - The most essential method in the chart object, without calling this the chart will do nothing.  It is a full draw including all axes and series. This will also update a previously drawn chart.  Setting the duration will animate the series between the two states for the passed duration.  To perform a series of transitions easily you can set a [storyboard](#storyboard).
+
+- *duration (Optional)*: Defaults to 0. This is the number of milliseconds over which to transition from the state of the chart after the last draw and the new state.
+
+- *returns ([dimple.chart](dimple.chart))*: The chart parent to allow chaining if wanted.
+
+Example:
+
+	// Draw the chart
+	myChart.draw();
+	// Peform a data update
+	myChart.data = getNewData();
+	// Update the chart to a new state over 2 seconds
+	myChart.draw(2000);
+
+<a name="getColor"></a>**dimple.chart.getColor(tag)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/getColor.js) - Associate a color with a passed string value if one has not been assigned, otherwise return a previously assigned color.  The colors will be automatically assigned from the [defaultColors](#defaultColors) collection.
+
+- *tag (Required)*: A string value against which to retrieve a color.  Within the lifetime of the chart object, this will always return the same color from the [defaultColors](#defaultColors) for the same tag (unless you override the assigned color with [assignColor](#assignColor)).  It will **not** necessarily return the same color across different chart lives, as the color is assigned to the next unused color during the first request.
+
+- *returns ([dimple.color](dimple.color))*: The newly allocated color.
+
+Example:
+
+	// Get the fill color for the Coolio brand
+	console.log(mychart.getColor("Coolio").fill);
+
+<a name="setBounds"></a>**dimple.chart.setBounds(x, y, width, height)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setBounds.js) - Set the size of the plot within the svg. This is just a helper method for quickly assigning all four values.  They can also be assigned with the individual [x](#x), [y](#y), [width](#width) and [height](#height) properties. Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. 
+
+- *x (Required)*: The x co-ordinate of the chart's plot area within the SVG object in pixels. This should be a positive number.  This can also be set directly via the [x](#x) property.
+
+- *y (Required)*: The y co-ordinate of the chart's plot area within the SVG object in pixels. This should be a positive number.  This can also be set directly via the [y](#y) property.
+
+- *width (Required)*: The width of the chart's plot area within the SVG object in pixels. This should be a positive number.  This can also be set directly via the [width](#width) property.
+
+- *height (Required)*: The height of the chart's plot area within the SVG object in pixels. This should be a positive number.  This can also be set directly via the [height](#height) property.
+
+- *returns ([dimple.chart](dimple.chart))*: The chart parent to allow chaining if wanted.
+
+Example:
+
+	// Draw the chart as a 100px x 200px rectangle 50px from the top and 80px from the left of the SVG origin
+	myChart.setBounds(80, 50, 100, 200); 
+
+<a name="setStoryboard"></a>**dimple.chart.setStoryboard(categoryFields, tickHandler)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setStoryboard.js) - Creates a [dimple.storyboard](dimple.storyboard) object which will automatically animate the chart across the values in a given dimension.  The tickHandler parameter will take an event handler which is fired everytime the frame changes.  
+
+- *categoryFields (Required)*: The categories over whose values the chart will be animated. For example passing a date field into this will render the chart for each date in the data set. The properties of the animation can be controlled via the [dimple.storyboard](dimple.storyboard) object.
+
+- *tickHandler (Optional)*: A function to be called every time the chart updates.  A single parameter will be passed to the function containing a [dimple.eventArgs](dimple.eventArgs) object.
+
+- *returns ([dimple.storyboard](dimple.storyboard)*: The newly added storyboard object.
+
+Example:
+
+	// Animate a chart over the date field and write the current frame value to the console on update
+	myChart.setStoryboard("Date", function (e) {
+		console.log(e.frameValue);	
+	});
