@@ -224,4 +224,4 @@ Example:
 	// Draw the chart
 	myChart.draw();
 	// Remove the title
-	d3.select(myAxis.titleShape).remove();
+	myAxis.titleShape.remove();
