@@ -11,6 +11,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 - [dimple.series.c](#c)
 - [dimple.series.categoryFields](#categoryFields)
 - [dimple.series.chart](#chart)
+- [dimple.series.lineMarkers](#lineMarkers)
 - [dimple.series.lineWeight](#lineWeight)
 - [dimple.series.plot](#plot)
 - [dimple.series.shapes](#shapes)
@@ -106,6 +107,13 @@ Example:
 	var mySeries = myChart.addSeries("Brand", dimple.plot.bar);
 	// Get myChart via the series
 	console.log(mySeries.chart);
+
+<a name="lineMarkers"></a>**dimple.series.lineMarkers** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Adds markers to the data points on a line type chart (including area charts).  By default this value is false.
+
+Example:
+
+	// Set the series to render with heavy lines
+	mySeries.lineMarkers = true;
 
 <a name="lineWeight"></a>**dimple.series.lineWeight** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This is a numeric value used to determine the weight of the line in a line chart or area chart in pixels. By default this is set to 2 pixels.  This will not affect the outline weight of non-line type charts.
 
