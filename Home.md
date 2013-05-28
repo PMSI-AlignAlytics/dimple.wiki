@@ -60,7 +60,7 @@ Some functions with very contained usage have a double underscore prefix (__) th
 
 ### Examples ###
 
-Our intention with dimple is that your code should be simple, therefore the [examples](http://dimple.org/examples_index.html "Examples") shouldn't run to many lines at all. They will hopefully be easily understood and flexible enough that even those new to Javascript can play around with them.  If you want to do something completely radical, you might be better off bypassing dimple and going straight to [d3.js](http://d3js.org/ "d3.js").
+Our intention with dimple is that your code should be simple, therefore the [examples](http://dimplejs.org/examples_index.html "Examples") shouldn't run to many lines at all. They will hopefully be easily understood and flexible enough that even those new to Javascript can play around with them.  If you want to do something completely radical, you might be better off bypassing dimple and going straight to [d3.js](http://d3js.org/ "d3.js").
 
 To demonstrate the brevity and simplicity of dimple once the data has been loaded and the svg created (see full [examples](http://dimplejs.org/examples_index.html "Examples") for this bit - it's not difficult), the code behind a stacked bar chart of Brand Volumes over Regions looks like this:
 
