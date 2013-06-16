@@ -15,6 +15,7 @@ A storyboard uses one or more category dimensions to create an animation.  For e
 
 #####[Methods](#section-methods)#####
 
+- [dimple.storyboard.addOrderRule(ordering, desc)](#addOrderRule)
 - [dimple.storyboard.getFrameValue()](#getFrameValue)
 - [dimple.storyboard.goToFrame(frameText)](#goToFrame)
 - [dimple.storyboard.pauseAnimation()](#pauseAnimation)
@@ -112,6 +113,22 @@ Example:
 
 <a name="section-methods"></a> 
 ### Methods ###
+
+<a name="getFrameValue"></a>**dimple.storyboard.addOrderRule(ordering, desc)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/storyboard/methods/addOrderRule.js) - Add a rule by which the values in the storyboard dimension will be ordered.  If no order rules are specified the default behaviour is to sort by the dimension itself.  If the values can be parsed as a number or a date then a suitable order will be applied.  Order rules will be used in the order they are added.  This means that subsequent rules will only be considered if a pair of values evaluate to equal according to the first rule.  If all specified rules evaluate to equal for a particular pair the default rule will be applied.  If they are still equal their position in the data will be used.
+
+- *ordering (Required)*: The core field of the rule, there are a number of values which can be passed here.  The different cases are discussed below:
+	- A dimension.  This should be a string name representing a dimension in the data.  In this case it is advisable to use a dimension with a lower or equal granularity to the dimension being sorted.  For example if sorting countries and specifying `myStoryboard.addOrderRule("Continent")` the countries will be grouped by continent and then alphabetically within each.  In this example the first five countries would be Afghanistan, Armenia, Azerbaijan, Bahrain and Bangladesh, because Asia is alphabetically first of the continents, and these are the first Asian countries alphabetically.  Sorting continents by country would produce unreliable results because the first country encountered is used to sort its respective continent.  Numeric values will be summed by the field to be sorted and ordered based on their totals.
+	- A function.  The function must take 2 parameters and return an integer.  Both parameters will receive a data row.  This row will have all the fields in the chart data provided, but critically, there will be a single value for the field being sorted and an array of values for every other field (even if there is a single value).  Therefore your function should behave accordingly.  The function should return a negative value if the contents of the first parameter should appear before the second parameter's contents in the sorted values.  If the second should come first, your function should return a positive integer.  If they evaluate equally return 0.
+	- An array.  The array should contain the expected values for the dimension to be sorted.  The values will simply be placed in the same order as the array.  Therefore if sorting days of the week (which would be default be alphabetic) you could use `myStoryboard.addOrderRule(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])`.  Any values not in the list will be appended to the end using following rules (or the default rule).
+- *desc (Optional)*: By default this will be false.  If `true` is passed the values will be returned in reverse order.
+
+Example:
+
+	// Draw the chart for each country
+	var myStoryboard = myChart.setStoryboard("Country");
+	// Order this by continent alphabetically, and then by GDP descending within each continent.
+	myStoryboard.addOrderRule("Continent");
+	myStoryboard.addOrderRule("GDP", true);
 
 <a name="getFrameValue"></a>**dimple.storyboard.getFrameValue()** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/storyboard/methods/getFrameValue.js) - Retrieve the current frame value during an animation.
 
