@@ -105,7 +105,7 @@ Example:
 	// Lets add a couple of legends
 	myChart.addLegend(10, 10, 500, 30, "left", myFirstSeries);
 	myChart.addLegend(10, 10, 500, 30, "right", mySecondSeries);
-	// On second thoughts I don't want that last one
+	// On second thought I don't want that last one
 	myChart.legends.pop();
 
 <a name="noFormats"></a>**dimple.chart.noFormats** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A boolean property which must be set to either true or false.  By default this is set as false. To simplify your code dimple makes some decisions about style and applies these directly to the svg elements.  This allows it to do things like dynamic coloring or font sizing.  These can still be overridden in CSS using the `!Important` attribute, however if you want to use standard CSS to style your chart you can set `noFormats` to `true` and no style elements will be added.  Be warned, this will look pretty ugly if you don't add the CSS.
