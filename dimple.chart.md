@@ -21,11 +21,12 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 
 #####[Methods](#section-methods)#####
 
-- [dimple.chart.addAxis(position, categoryFields, measure)](#addAxis)
+- [dimple.chart.addAxis(position, categoryFields, measure, timeField)](#addAxis)
 - [dimple.chart.addColorAxis(measure, colors)](#addColorAxis)
 - [dimple.chart.addLegend(x, y, width, height, horizontalAlign, series)](#addLegend)
 - [dimple.chart.addMeasureAxis(position, measure)](#addMeasureAxis)
 - [dimple.chart.addPctAxis(position, measure)](#addPctAxis)
+- [dimple.chart.addTimeAxis(position, timeField, inputFormat, outputFormat)](#addTimeAxis)
 - [dimple.chart.addSeries(categoryFields, plotFunction, axes)](#addSeries)
 - [dimple.chart.assignColor(tag, fill, stroke, opacity)](#assignColor)
 - [dimple.chart.draw(duration)](#draw)
@@ -179,7 +180,7 @@ Example:
 <a name="section-methods"></a>
 ### Methods ###
 
-<a name="addAxis"></a>**dimple.chart.addAxis(position, categoryFields, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addAxis.js) - Add an axis to the chart.  This will insert a new axis object in the [axes](#axes) property.  It may be more simple to work with the helper methods [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addCategoryAxis](#addCategoryAxis) or [addColorAxis](#addColorAxis).
+<a name="addAxis"></a>**dimple.chart.addAxis(position, categoryFields, measure, timeField)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addAxis.js) - Add an axis to the chart.  This will insert a new axis object in the [axes](#axes) property.  It may be more simple to work with the helper methods [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addCategoryAxis](#addCategoryAxis) or [addColorAxis](#addColorAxis).
 
 - *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
 	
@@ -204,6 +205,12 @@ Example:
 	-	Single string value: e.g. `.addAxis("x", null, "Sales Volume")`.  This string value must be a field name from the data.  If the field is numerical the values will be aggregated, otherwise a distinct count of values will be used.
 	
 	-	Null: e.g. `.addAxis("x", "Brand", null)`.  If set to null, the categoryFields parameter must be provided.  This will create an ordinal axis.
+
+- *timeField (Optional)*: Setting a timeField here will cause this axis to behave as a time axis. Either null or a single string value will be accepted. The following options are accepted values for timeField:
+	
+	-	Single string value: e.g. `.addAxis("x", null, null, "Date")`.  This string value must be a field name from the data.  The values in the timeField must be able to parse to dates.  A format for the parsing can be provided to the [dateParseFormat](#wiki-dateParseFormat) otherwise the default browser parse will be used which may cause inconsistency across browsers. 
+	
+	-	Null: e.g. `.addAxis("x", "Brand", null, null)`.  If set to null, the categoryFields or measure parameter must be provided.  This will create a non-time axis
 
 - *returns ([dimple.axis](dimple.axis))*: The newly added axis.
 
@@ -320,6 +327,30 @@ Example:
 
 	// Create a bar chart showing brand shares of region
 	myChart.addCategoryAxis("x", "Region");
+	myChart.addPctAxis("y", "Sales Volume");
+	myChart.addSeries("Brand", dimple.plot.bar);
+
+<a name="addTimeAxis"></a>**dimple.chart.addTimeAxis(position, timeField, inputFormat, outputFormat)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addTimeAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes a position and a date field to create a time axis.  Input and output formats can also be specified.
+
+- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+	
+	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
+	
+	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
+
+- *timeField (Required)*: This should be a field name from the data.  The field should contain date values, its parsing and display can be controlled with the input and output format.
+
+- *inputFormat (Optional)*: This should take a string containing the format of the dates in the data source.  The format string should be built as described here [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting).  Although this is optional it is highly recommended, if not provided the browser default date parse will be used which is very inconsistent.
+
+- *outputFormat (Optional)*: This should take a string containing the format of the dates as you wish to display them.  The format string should be built as described here [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting).  This is optional but by default the javascript default format is used which is the full ISO standard so you will probably want to specify a format here.
+
+- *returns ([dimple.axis](dimple.axis))*: The newly added axis.
+
+Example:
+
+	// Create a bar chart showing brand sales over time, the data is stored in dd/mm/yyyy format and is being
+	// displayed as "dd yyyy"
+	myChart.addTimeAxis("x", "Date", "%d/%m/%Y", "%d %Y");
 	myChart.addPctAxis("y", "Sales Volume");
 	myChart.addSeries("Brand", dimple.plot.bar);
 
