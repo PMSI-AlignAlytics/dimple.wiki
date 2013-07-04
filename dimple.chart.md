@@ -346,6 +346,8 @@ Example:
 
 - *returns ([dimple.axis](dimple.axis))*: The newly added axis.
 
+To change the number of periods displayed you can use the [timePeriod](dimple.axis#wiki-timePeriod) and [timeInterval](dimple.axis#wiki-timeInterval) properties of the [dimple.axis](dimple.axis).
+
 Example:
 
 	// Create a bar chart showing brand sales over time, the data is stored in dd/mm/yyyy format and is being
