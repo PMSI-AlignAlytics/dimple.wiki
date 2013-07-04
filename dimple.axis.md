@@ -2,7 +2,7 @@ A chart can include as many axes as are required. Only the first 2 x-axes and th
 
 #####[Constructor](#section-constructor)#####
 
-- [dimple.axis(chart, position, categoryFields, measure)](#constructor)
+- [dimple.axis(chart, position, categoryFields, measure, timeField)](#constructor)
 
 #####[Properties](#section-properties)#####
 
@@ -19,6 +19,12 @@ A chart can include as many axes as are required. Only the first 2 x-axes and th
 - [dimple.axis.showGridlines](#showGridlines)
 - [dimple.axis.showPercent](#showPercent)
 - [dimple.axis.titleShape](#titleShape)
+- [dimple.axis.tickFormat](#tickFormat) 
+- [dimple.axis.timeField](#timeField) 
+- [dimple.axis.floatingBarWidth](#floatingBarWidth) 
+- [dimple.axis.dateParseFormat](#dateParseFormat) 
+- [dimple.axis.timePeriod](#timePeriod) 
+- [dimple.axis.timeInterval](#timeInterval) 
 
 #####[Methods](#section-methods)#####
 
@@ -28,7 +34,7 @@ A chart can include as many axes as are required. Only the first 2 x-axes and th
 <a name="section-constructor"></a> 
 ### Constructor ###
 
-<a name="constructor"></a>**dimple.axis(chart, position, categoryFields, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - Initialise the axis for a particular chart.  While the axis can be created using its constructor, it is advisable to use the range of factory methods in the chart object ([addAxis](dimple.chart#wiki-addAxis), [addMeasureAxis](dimple.chart#wiki-addMeasureAxis), [addPctAxis](dimple.chart#wiki-addPctAxis "addPctAxis"), [addCategoryAxis](dimple.chart#wiki-addCategoryAxis) and [addColorAxis](dimple.chart#wiki-addColorAxis)) as this will add it to the chart collection as well as constructing the object.
+<a name="constructor"></a>**dimple.axis(chart, position, categoryFields, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - Initialise the axis for a particular chart.  While the axis can be created using its constructor, it is advisable to use the range of factory methods in the chart object ([addAxis](dimple.chart#wiki-addAxis), [addMeasureAxis](dimple.chart#wiki-addMeasureAxis), [addTimeAxis](dimple.chart#wiki-addTimeAxis), [addPctAxis](dimple.chart#wiki-addPctAxis "addPctAxis"), [addCategoryAxis](dimple.chart#wiki-addCategoryAxis) and [addColorAxis](dimple.chart#wiki-addColorAxis)) as this will add it to the chart collection as well as constructing the object.
 
 - *chart (Required)*: The [dimple.chart](dimple.chart) object to which the axis will be connected.  As well as the chart being passed here, it must also have this axis in its [dimple.chart.axes](dimple.chart#wiki-axes) collection.
 
@@ -52,11 +58,17 @@ A chart can include as many axes as are required. Only the first 2 x-axes and th
 
 - *measure (Optional)*: Although the categoryFields and measure parameters are optional at least 1 must be provided. Either null or a single string value will be accepted. The following options are accepted values for measure:
 	
-	-	Single string value: e.g. `.addAxis("x", null, "Sales Volume")`.  This string value must be a field name from the data.  If the field is numerical the values will be aggregated, otherwise a distinct count of values will be used.
+	-	Single string value: e.g. `new dimple.axis(myChart, "x", null, "Sales Volume")`.  This string value must be a field name from the data.  If the field is numerical the values will be aggregated, otherwise a distinct count of values will be used.
 	
-	-	Null: e.g. `.addAxis("x", "Brand", null)`.  If set to null, the categoryFields parameter must be provided.  This will create an ordinal axis.
+	-	Null: e.g. `new dimple.axis(myChart, "x", "Brand", null)`.  If set to null, the categoryFields parameter must be provided.  This will create an ordinal axis.
 
-The other possible parameter combination not discussed above is to provide both categoryFields and a measure.  E.g. `.addAxis("x", "Brand", "Sales Volume")`. This will create a scaled ordinal axis for charts such as a [Mekko](http://d3simple.org/examples_viewer.html?id=bars_vertical_mekko).
+- *timeField (Optional)*: Setting a timeField here will cause this axis to behave as a time axis. Either null or a single string value will be accepted. The following options are accepted values for timeField:
+	
+	-	Single string value: e.g. `new dimple.axis(myChart, "x", null, null, "Date")`.  This string value must be a field name from the data.  The values in the timeField must be able to parse to dates.  A format for the parsing can be provided to the [dateParseFormat](#wiki-dateParseFormat) otherwise the default browser parse will be used which may cause inconsistency across browsers. 
+	
+	-	Null: e.g. `new dimple.axis(myChart, "x", "Brand", null, null)`.  If set to null, the categoryFields or measure parameter must be provided.  This will create a non-time axis
+
+The other possible parameter combination not discussed above is to provide both categoryFields and a measure.  E.g. `new dimple.axis(myChart, "x", "Brand", "Sales Volume")`. This will create a scaled ordinal axis for charts such as a [Mekko](http://d3simple.org/examples_viewer.html?id=bars_vertical_mekko).
 
 Example:
 
@@ -64,6 +76,8 @@ Example:
 	myChart.axes.push(new dimple.axis(myChart, "x", "Brand", null));
 	// Add a Sales Volume linear numerical axis on "y"
 	myChart.axes.push(new dimple.axis(myChart, "y", null, "Sales Volume"));
+	// Add a time axis on "x" for the date field
+	myChart.axes.push(new dimple.axis(myChart, "x", null, null, "Date"));
 
 
 <a name="section-properties"></a> 
@@ -173,7 +187,7 @@ Example:
 
 -	"y": An axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
 
--	"z": An axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](https://github.comdimple.plot#wiki-bubble "dimple.plot.bubble") plots.
+-	"z": An axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot#wiki-bubble "dimple.plot.bubble") plots.
 
 -	"c": An axis for dynamically coloring a series based on a measure value.  This requires at least a measure to be set, and will often require the axis [colors](#wiki-colors "dimple.axis.colors") property to be set.  Adding a color axis is easier via the [dimple.chart.addColorAxis](dimple.chart#wiki-addColorAxis "dimple.chart.addColorAxis") helper method. 
 
@@ -230,6 +244,38 @@ Example:
 	myChart.draw();
 	// Remove the title
 	myAxis.titleShape.remove();
+	
+<a name="tickFormat"></a>**dimple.axis.tickFormat** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - Formatting for the axis, defined as a string using the [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting) style.  
+
+	// Display a measure axis' values as percentages 
+	myAxis.tickFormat = "%";
+	
+<a name="timeField"></a>**dimple.axis.timeField** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The field in the data with whose values you would like to draw a time axis. The field should contain date values, its parsing can be controlled with the [dateParseFormat](#wiki-dateParseFormat).
+
+	// Create a time axis on the date field
+	myAxis.timeField = "Date";
+	
+<a name="dateParseFormat"></a>**dimple.axis.dateParseFormat** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The format of the data in the timeField, defined as a string using the [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting) style. This is not used for display like [tickFormat](#wiki-tickFormat), it should describe the way that dimple needs to parse the dates in the time field into dates.  If not provided the default Date.parse methods will be used which is not consistent across browsers.
+
+	// Parse English style dates (as opposed to the American style
+	myAxis.dateParseFormat = "%d/%m/%Y";
+	
+<a name="floatingBarWidth"></a>**dimple.axis.floatingBarWidth** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The width of bars on a time axis in pixels.  Because the bars on this sort of axis are positioned centered on a time point the width is arbitrary, this allows you to override the 5 pixel default.
+
+	// Draw bars as 2px lines
+	myAxis.floatingBarWidth = 2;
+	
+<a name="timePeriod"></a>**dimple.axis.timePeriod** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The d3 date range definition for a time axis.  This (along with the [timeInterval](#wiki-timeInterval)) property will instruct the regularity of labels on a time axis.  This must be a [d3 interval range](https://github.com/mbostock/d3/wiki/Time-Intervals).  Be sure to use the plural versions here.  i.e. be sure to use `d3.time.months` NOT `d3.time.month`.  The plural is a shortcut for a range which this property requires.
+
+	// Draw a label for each quarter
+	myAxis.timePeriod = d3.time.months;
+	myAxis.timeInterval = 4;
+	
+<a name="timeInterval"></a>**dimple.axis.timeInterval** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The number of time periods between each label on a time axis.  The time period is defined by the [timePeriod](#wiki-timePeriod).
+
+	// Draw a label for each 2 years
+	myAxis.timePeriod = d3.time.years;
+	myAxis.timeInterval = 2;
 
 <a name="section-methods"></a> 
 ### Methods ###
