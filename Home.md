@@ -12,13 +12,22 @@ You **must** include [d3.js](http://d3js.org/ "d3.js") in any pages in which you
 
 The dimple api is tested against Firefox, Chrome, Safari and IE9. It's browser support is largely inherited from d3 so using it on IE8 and earlier will be difficult/impossible.
 
+### Using dimple ###
+
+If you only intend to make use of dimple in your web page just include the following script references:
+
+    <script src="http://d3js.org/d3.v3.min.js"></script>
+    <script src="http://dimplejs.org/dist/dimple.v1.min.js"></script>
+
+You can then access the API from the dimple namespace.
+
 ### Developing dimple ###
 
-The source files for dimple are split across multiple *.js files and combined by grunt.  If you would like to develop this project we recommend that you begin by [forking this repository] (/PMSI-AlignAlytics/dimple/fork "Fork Me").  
+If you want to contribute to the dimple code-base we recommend that you begin by [forking this repository] (/PMSI-AlignAlytics/dimple/fork "Fork Me").  
 
-Next you will need to install [node.js](http://nodejs.org/ "http://nodejs.org/"), if you are not already using it.  
+Next you will need to install [node.js](http://nodejs.org/ "http://nodejs.org/"), if you are not already using it.  This is used for grunt (explained below) as well as running a web server for tests and hosting the examples in development.
 
-The final tool required is [grunt](http://gruntjs.com/ "http://gruntjs.com/").  This is installed from the node.js shell using the command:
+The final tool required is [grunt](http://gruntjs.com/ "http://gruntjs.com/") which we use to combine the source js files into a single distribution file.  Grunt is installed from the node.js shell using the command:
 
     npm install -g grunt-cli
 
@@ -34,7 +43,7 @@ To test your changes you can launch a node.js web server by running the followin
 
     node app.js
 
-This will initialise a node.js webserver on port 3000.  You can therefore access your pages under `http://localhost:3000/` For any problems with this process, or any more advanced operations, please consult the websites of the relevant products.
+This will initialise a node.js webserver on port 3000.  You can therefore access your pages under `http://localhost:3000/` for example `http://localhost:3000/examples/bars_horizontal.html`. For any problems with this process, or any more advanced operations, please consult the websites of the relevant products.
 
 ### Object Model ###
 
@@ -60,7 +69,7 @@ Some functions with very contained usage have a double underscore prefix (__) th
 
 ### Examples ###
 
-Our intention with dimple is that your code should be simple, therefore the [examples](http://dimplejs.org/examples_index.html "Examples") shouldn't run to many lines at all. They will hopefully be easily understood and flexible enough that even those new to Javascript can play around with them.  If you want to do something completely radical, you might be better off bypassing dimple and going straight to [d3.js](http://d3js.org/ "d3.js").
+Our intention with dimple is that your code should be simple, therefore the [examples](http://dimplejs.org/examples_index.html "Examples") shouldn't run to many lines at all. They will hopefully be easily understood and flexible enough that even those new to Javascript can play around with them.  If you want to do something completely radical, you might be better off bypassing dimple and going straight to [d3.js](http://d3js.org/ "d3.js") but check the [advanced examples](http://dimplejs.org/advanced_examples_index.html "advanced examples") first, there's more here than simple charts.
 
 To demonstrate the brevity and simplicity of dimple once the data has been loaded and the svg created (see full [examples](http://dimplejs.org/examples_index.html "Examples") for this bit - it's not difficult), the code behind a stacked bar chart of Brand Volumes over Regions looks like this:
 
