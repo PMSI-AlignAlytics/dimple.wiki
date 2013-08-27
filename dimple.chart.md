@@ -25,7 +25,7 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 - [dimple.chart.addColorAxis(measure, colors)](#addColorAxis)
 - [dimple.chart.addLegend(x, y, width, height, horizontalAlign, series)](#addLegend)
 - [dimple.chart.addMeasureAxis(position, measure)](#addMeasureAxis)
-- [dimple.chart.addPctAxis(position, measure)](#addPctAxis)
+- [dimple.chart.addPctAxis(position, measure, categories)](#addPctAxis)
 - [dimple.chart.addTimeAxis(position, timeField, inputFormat, outputFormat)](#addTimeAxis)
 - [dimple.chart.addSeries(categoryFields, plotFunction, axes)](#addSeries)
 - [dimple.chart.assignColor(tag, fill, stroke, opacity)](#assignColor)
@@ -309,7 +309,7 @@ Example:
 	// Add a y axis for counting distinct brands
 	myChart.addMeasureAxis("y", "Brand");
 
-<a name="addPctAxis"></a>**dimple.chart.addPctAxis(position, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addPctAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and a measure and creates a proportional numerical axis for the given measure field.  Equivalent to using [addMeasureAxis](#addMeasureAxis) and setting the [showPercent](dimple.axis#wiki-showPercent) property of the axis to true.
+<a name="addPctAxis"></a>**dimple.chart.addPctAxis(position, measure, categories)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addPctAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This can take just a position and a measure and creates a proportional numerical axis for the given measure field (equivalent to using [addMeasureAxis](#addMeasureAxis) and setting the [showPercent](dimple.axis#wiki-showPercent) property of the axis to true). Alternatively if any category fields are provided in the third parameter it will create a mekko axis.
 
 - *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
 	
@@ -320,6 +320,8 @@ Example:
 	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot#wiki-bubble) plots.
 
 - *measure (Required)*: This should be a field name from the data.  If the field contains numerical values they will be aggregated, if it contains any non-numeric values the distinct count of values will be used.
+
+- *categories (Optional)*: If provided this generates a mekko axis where each category is sized according to its propotion based on the provided measure.
 
 - *returns ([dimple.axis](dimple.axis))*: The newly added axis.
 
