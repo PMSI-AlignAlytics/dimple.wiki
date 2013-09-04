@@ -20,6 +20,20 @@ A legend object rendering a display of series values against colors.
 
 <a name="constructor"></a>**dimple.legend(chart, x, y, width, height, horizontalAlign, series)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/legend/begin.js) - Initialise a legend.  A legend must have a chart passed into its constructor and it must also reside in this chart's [legends](dimple.chart#legends) property.  It is therefore advisable to use [chart.addLegend](dimple.chart#addLegend) rather than invoking the constructor directly - as it takes care of the double link.
 
+- *x (Required)*: The x co-ordinate of the upper left corner of the charts render area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
+
+- *y (Required)*: The y co-ordinate of the upper left corner of the charts render area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
+
+- *width (Required)*: The width of the legend's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width. Elements in the legend will wrap if their width exceeds this bound.
+
+- *height (Required)*: The maximum vertical bounds of the legend within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height. Any elements which fall outside this bound will not be rendered.
+
+- *horizontalAlign (Optional)*: Accepted values are "left" and "right", default is "left". The horizontal positioning of the elements within the bounds defined.  This does not affect individual legend entries, which will always render with the key on the left and the text on the right.  As all elements are sized to the widest, the left edges of each element will always align even if this is set to right.
+
+- *series (Optional)*: One or more series to include in the legend.  By default all chart series will be included, however this allows you to pick particular ones.  Accepts either a single [dimple.series](dimple.series) or an array of [dimple.series](dimple.series) objects.
+
+- *returns ([dimple.legend](dimple.legend))*: The newly added legend.
+
 <a name="section-properties"></a>
 ### Properties ###
 

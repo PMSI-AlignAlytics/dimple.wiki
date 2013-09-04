@@ -73,9 +73,9 @@ Example:
 
 - *parentSelector (Required)*: A selector string for an element in the DOM such as `#myDiv` to select by ID or `body` to place the svg in the body of the document.
 
-- *width (Required)*: The width of the svg in pixels.
+- *width (Required)*: The width of the svg.  This can be set with any suitable html size string, an integer will cause absolute positioning in pixels.  E.g. `"50%"` will set the SVG to be 50% of the parent containers width while "100px" will always be 100 pixels regardless of the parent size.
 
-- *height (Required)*: The height of the svg in pixels.
+- *height (Required)*: The height of the svg.  This can be set with any suitable html size string, an integer will cause absolute positioning in pixels.  E.g. `"50%"` will set the SVG to be 50% of the parent containers height while "100px" will always be 100 pixels regardless of the parent size.
 
 - *returns ([SVG](/mbostock/d3/wiki/SVG))*: The newly added svg object.
 

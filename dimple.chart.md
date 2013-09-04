@@ -268,13 +268,13 @@ Example:
 
 <a name="addLegend"></a>**dimple.chart.addLegend(x, y, width, height, horizontalAlign, series)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addLegend.js) - Method for defining legend(s) to be drawn with this chart.  A legend takes one or more series and renders the color mappings to a given area in the svg.
 
-- *x (Required)*: The x co-ordinate in pixels for the upper left hand corner of the legend's render area.
+- *x (Required)*: The x co-ordinate of the upper left corner of the charts render area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
 
-- *y (Required)*: The y co-ordinate in pixels for the upper left hand corner of the legend's render area.
+- *y (Required)*: The y co-ordinate of the upper left corner of the charts render area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
 
-- *width (Required)*: The width in pixels of the area.  Elements in the legend will wrap if their width exceeds this bound.
+- *width (Required)*: The width of the legend's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width. Elements in the legend will wrap if their width exceeds this bound.
 
-- *height (Required)*: The maximum vertical bounds of the legend in pixels.  Any elements which fall outside this bound will not be rendered.
+- *height (Required)*: The maximum vertical bounds of the legend within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height. Any elements which fall outside this bound will not be rendered.
 
 - *horizontalAlign (Optional)*: Accepted values are "left" and "right", default is "left". The horizontal positioning of the elements within the bounds defined.  This does not affect individual legend entries, which will always render with the key on the left and the text on the right.  As all elements are sized to the widest, the left edges of each element will always align even if this is set to right.
 
@@ -464,22 +464,24 @@ Example:
 	// Get the fill color for the Coolio brand
 	console.log(mychart.getColor("Coolio").fill);
 
-<a name="setBounds"></a>**dimple.chart.setBounds(x, y, width, height)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setBounds.js) - Set the size of the plot within the svg. This is just a helper method for quickly assigning all four values.  They can also be assigned with the individual [x](#x), [y](#y), [width](#width) and [height](#height) properties. Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. 
+<a name="setBounds"></a>**dimple.chart.setBounds(x, y, width, height)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setBounds.js) - Set the size of the plot within the svg. Assign the bounds of the chart plot area within the svg. Values may either be pixels or percent of the relevant svg bound (i.e. x and width are percentages of svg width, the others are of height). Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. 
 
-- *x (Required)*: The x co-ordinate of the chart's plot area within the SVG object in pixels. This should be a positive number.  This can also be set directly via the [x](#x) property.
+- *x (Required)*: The x co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
 
-- *y (Required)*: The y co-ordinate of the chart's plot area within the SVG object in pixels. This should be a positive number.  This can also be set directly via the [y](#y) property.
+- *y (Required)*: The y co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
 
-- *width (Required)*: The width of the chart's plot area within the SVG object in pixels. This should be a positive number.  This can also be set directly via the [width](#width) property.
+- *width (Required)*: The width of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
 
-- *height (Required)*: The height of the chart's plot area within the SVG object in pixels. This should be a positive number.  This can also be set directly via the [height](#height) property.
+- *height (Required)*: The height of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
 
 - *returns ([dimple.chart](dimple.chart))*: The chart parent to allow chaining if wanted.
 
 Example:
 
-	// Draw the chart as a 100px x 200px rectangle 50px from the top and 80px from the left of the SVG origin
-	myChart.setBounds(80, 50, 100, 200); 
+	// Draw the chart a quarter the size of the svg 50px from the top and 80px 
+	// from the left of the SVG origin - the x and y are only done with different
+	// styles to show possibilities, both result in absolute pixel offsets.
+	myChart.setBounds(80, "50px", "50%", "50%"); 
 
 <a name="setStoryboard"></a>**dimple.chart.setStoryboard(categoryFields, tickHandler)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setStoryboard.js) - Creates a [dimple.storyboard](dimple.storyboard) object which will automatically animate the chart across the values in a given dimension.  The tickHandler parameter will take an event handler which is fired everytime the frame changes.  
 
