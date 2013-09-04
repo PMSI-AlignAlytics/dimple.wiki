@@ -25,6 +25,7 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 - [dimple.chart.addColorAxis(measure, colors)](#addColorAxis)
 - [dimple.chart.addLegend(x, y, width, height, horizontalAlign, series)](#addLegend)
 - [dimple.chart.addMeasureAxis(position, measure)](#addMeasureAxis)
+- [dimple.chart.addLogAxis(position, measure, logBase)](#addLogAxis)
 - [dimple.chart.addPctAxis(position, measure, categories)](#addPctAxis)
 - [dimple.chart.addTimeAxis(position, timeField, inputFormat, outputFormat)](#addTimeAxis)
 - [dimple.chart.addSeries(categoryFields, plotFunction, axes)](#addSeries)
@@ -58,7 +59,7 @@ Example:
 <a name="section-properties"></a>
 ### Properties ###
 
-<a name="axes"></a>**dimple.chart.axes** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A collection of [dimple.axis](dimple.axis) objects assigned to this chart.  This collection may contain as many axes as you wish, the first x axis will be rendered at the bottom of the chart, the second x axis at the top.  The first y axis at the left and the second y axis on the right.  Any further x or y axes will be hidden but may still be attached to series for positioning.  The best way to add axes to the collection is via one of the add axis methods such as [addCategoryAxis](#addCategoryAxis), [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis) or [addColorAxis](#addColorAxis).  This property is intended for accessing axes already added (however in most cases it is easier to assign the axis returned by the relevant add method to a variable).
+<a name="axes"></a>**dimple.chart.axes** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A collection of [dimple.axis](dimple.axis) objects assigned to this chart.  This collection may contain as many axes as you wish, the first x axis will be rendered at the bottom of the chart, the second x axis at the top.  The first y axis at the left and the second y axis on the right.  Any further x or y axes will be hidden but may still be attached to series for positioning.  The best way to add axes to the collection is via one of the add axis methods such as [addCategoryAxis](#addCategoryAxis), [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addColorAxis](#addColorAxis) or  [addLogAxis](#addLogAxis).  This property is intended for accessing axes already added (however in most cases it is easier to assign the axis returned by the relevant add method to a variable).
 
 Example:
 
@@ -180,7 +181,7 @@ Example:
 <a name="section-methods"></a>
 ### Methods ###
 
-<a name="addAxis"></a>**dimple.chart.addAxis(position, categoryFields, measure, timeField)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addAxis.js) - Add an axis to the chart.  This will insert a new axis object in the [axes](#axes) property.  It may be more simple to work with the helper methods [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addCategoryAxis](#addCategoryAxis) or [addColorAxis](#addColorAxis).
+<a name="addAxis"></a>**dimple.chart.addAxis(position, categoryFields, measure, timeField)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addAxis.js) - Add an axis to the chart.  This will insert a new axis object in the [axes](#axes) property.  It may be more simple to work with the helper methods [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addCategoryAxis](#addCategoryAxis), [addColorAxis](#addColorAxis) or  [addColorAxis](#addColorAxis).
 
 - *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
 	
@@ -287,6 +288,27 @@ Example:
 	var bubbles = myChart.addSeries("Region", dimple.plot.bubble);
 	// Draw a legend for channels and regions only
 	myChart.addLegend(10, 10, 500, 30, "left", [lines, bubbles])
+
+<a name="addLogAxis"></a>**dimple.chart.addLogAxis(position, measure, logBase)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addLogAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes a position and a measure and creates a non-linear numerical axis for the given measure field.  By default the axis will be base 10 but if an alternative log base is supplied, that will be used instead.  Log axes are excellent for comparing trends of small and large series, however use with care, they can create charts which are misleading at first glance particularly if used with stacked series.
+
+- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+	
+	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
+	
+	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
+	
+	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot#wiki-bubble) plots.
+
+- *measure (Required)*: This should be a field name from the data.  If the field contains numerical values they will be aggregated, if it contains any non-numeric values the distinct count of values will be used.
+
+- *logBase (Optional)*: This should be a numerical value. By default this will be 10.  It determines the log base used for the axis.  The default (10) will create ticks at 10, 100, 1000, 10000 etc.
+
+- *returns ([dimple.axis](dimple.axis))*: The newly added axis.
+
+Example:
+
+	// Add a vertical log axis of base 10 with ticks 10, 100, 1000 etc.
+	myChart.addLogAxis("y", "Sales Volume");
 
 <a name="addMeasureAxis"></a>**dimple.chart.addMeasureAxis(position, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addMeasureAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and a measure and creates a linear numerical axis for the given measure field.
 
