@@ -148,7 +148,7 @@ Example:
 	myChart.addSeries("Brand", dimple.plot.bar);
 	myChart.draw();
 	
-<a name="timeInterval"></a>**dimple.axis.logBase** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - If a log axis is used, this defines the log base on which the axis is drawn.  By default log axes are drawn log 10.  It will only affect axes with a measure and the [useLog](#useLog) property set to `true`.
+<a name="logBase"></a>**dimple.axis.logBase** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - If a log axis is used, this defines the log base on which the axis is drawn.  By default log axes are drawn log 10.  It will only affect axes with a measure and the [useLog](#useLog) property set to `true`.
 
 	// Add a log axis on Y for unit sales.  By default base 10 is used
 	// so the ticks will go 10, 100, 1000 etc.
@@ -288,7 +288,7 @@ Example:
 	myAxis.timePeriod = d3.time.years;
 	myAxis.timeInterval = 2;
 	
-<a name="timeInterval"></a>**dimple.axis.useLog** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - Setting this to true will cause a measure axis to become a log axis drawing non-linear values.  By default log10 is used meaning the axis ticks will read 10, 100, 1000 etc.
+<a name="useLog"></a>**dimple.axis.useLog** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - Setting this to true will cause a measure axis to become a log axis drawing non-linear values.  By default log10 is used meaning the axis ticks will read 10, 100, 1000 etc.
 
 	// Add a log axis on Y for unit sales setting the axis to log2 (2, 4, 8, 16 etc)
 	myChart.addLogAxis("y", "Unit Sales", 2);
