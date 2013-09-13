@@ -33,6 +33,7 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 - [dimple.chart.draw(duration)](#draw)
 - [dimple.chart.getColor(tag)](#getColor)
 - [dimple.chart.setBounds(x, y, width, height)](#setBounds)
+- [dimple.chart.setMargins(left, top, right, bottom)](#setMargins)
 - [dimple.chart.setStoryboard(categoryFields, tickHandler)](#setStoryboard)
 
 
@@ -41,7 +42,7 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 
 <a name="constructor"></a>**dimple.chart(svg, data)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - Initialise the chart with some data and an svg in which to render.
 
-- *svg (Required)*: The [svg](/mbostock/d3/wiki/SVG) in which to render.  The object passed will be assigned to the [svg property](#svg) and used to render the chart.  The bounds of the chart will also be initialised to fit inside this svg at the point at which the constructor is called.  Bounds can be overridden manually via the individual [x](#x), [y](#y), [width](#width) and [height](#height) properties or the [setBounds](#setBounds) method.
+- *svg (Required)*: The [svg](/mbostock/d3/wiki/SVG) in which to render.  The object passed will be assigned to the [svg property](#svg) and used to render the chart.  The bounds of the chart will also be initialised to fit inside this svg at the point at which the constructor is called.  Bounds can be overridden manually via the individual [x](#x), [y](#y), [width](#width) and [height](#height) properties, the [setBounds](#setBounds) method or the [setMargins](#setMargins) methods.
 
 - *data (Required)*: The data on which this chart will be based.  The object passed will be assigned to the [data property](#data). This must be a flat JSON table in which the rows are consistent and each field is a simple type.  It does not currently support nested objects.  The best way to get data in this format is using the [d3 data request methods](/mbostock/d3/wiki/Requests#convenience-methods).  
 
@@ -482,6 +483,24 @@ Example:
 	// from the left of the SVG origin - the x and y are only done with different
 	// styles to show possibilities, both result in absolute pixel offsets.
 	myChart.setBounds(80, "50px", "50%", "50%"); 
+
+
+<a name="setMargins"></a>**dimple.chart.setMargins(left, top, right, bottom)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setMargins.js) - Set the margins around the plot area from the edge of the SVG.  This replaces anything done via [setBounds](setBounds) and offers an alternative which makes it easier to allow the chart plot area to fill remaining space.
+
+- *left (Required)*: The x co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
+
+- *top (Required)*: The y co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
+
+- *right (Required)*: The right margin of the plot area.  The width of the plot area will be calculated as SVG width - left - right.  This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
+
+- *bottom (Required)*: The bottom margin of the plot area.  The height of the plot area will be calculated as SVG height - top - bottom.  This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
+
+- *returns ([dimple.chart](dimple.chart))*: The chart parent to allow chaining if wanted.
+
+Example:
+
+	// Draw the chart whose plot area will fill the centre of the svg with a 100px margin all around
+	myChart.setMargin(100, 100, 100, 100); 
 
 <a name="setStoryboard"></a>**dimple.chart.setStoryboard(categoryFields, tickHandler)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setStoryboard.js) - Creates a [dimple.storyboard](dimple.storyboard) object which will automatically animate the chart across the values in a given dimension.  The tickHandler parameter will take an event handler which is fired everytime the frame changes.  
 
