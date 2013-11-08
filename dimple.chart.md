@@ -467,13 +467,13 @@ Example:
 
 <a name="setBounds"></a>**dimple.chart.setBounds(x, y, width, height)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setBounds.js) - Set the size of the plot within the svg. Assign the bounds of the chart plot area within the svg. Values may either be pixels or percent of the relevant svg bound (i.e. x and width are percentages of svg width, the others are of height). Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. 
 
-- *x (Required)*: The x co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
+- *x (Required)*: The x co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.  Values may also be mixed in a comma separated list.  e.g. `"10%,20px"` will set the x co-ordinate to 10% of the svg width + 20 pixels.
 
-- *y (Required)*: The y co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
+- *y (Required)*: The y co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.  Values may also be mixed in a comma separated list.  e.g. `"10%,20px"` will set the y co-ordinate to 10% of the svg height + 20 pixels.
 
-- *width (Required)*: The width of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
+- *width (Required)*: The width of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.  Values may also be mixed in a comma separated list.  e.g. `"10%,20px"` will set the width to 10% of the svg width + 20 pixels.
 
-- *height (Required)*: The height of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
+- *height (Required)*: The height of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.  Values may also be mixed in a comma separated list.  e.g. `"10%,20px"` will set the height to 10% of the svg height + 20 pixels.
 
 - *returns ([dimple.chart](dimple.chart))*: The chart parent to allow chaining if wanted.
 
@@ -487,13 +487,13 @@ Example:
 
 <a name="setMargins"></a>**dimple.chart.setMargins(left, top, right, bottom)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setMargins.js) - Set the margins around the plot area from the edge of the SVG.  This replaces anything done via [setBounds](setBounds) and offers an alternative which makes it easier to allow the chart plot area to fill remaining space.
 
-- *left (Required)*: The x co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
+- *left (Required)*: The x co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.  Values may also be mixed in a comma separated list.  e.g. `"10%,20px"` will set the left margin to 10% of the svg width + 20 pixels.
 
-- *top (Required)*: The y co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
+- *top (Required)*: The y co-ordinate of the chart's plot area within the SVG object. This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.  Values may also be mixed in a comma separated list.  e.g. `"10%,20px"` will set the top margin to 10% of the svg height+ 20 pixels.
 
-- *right (Required)*: The right margin of the plot area.  The width of the plot area will be calculated as SVG width - left - right.  This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.
+- *right (Required)*: The right margin of the plot area.  The width of the plot area will be calculated as SVG width - left - right.  This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg width.  Values may also be mixed in a comma separated list.  e.g. `"10%,20px"` will set the right margin to 10% of the svg width + 20 pixels.
 
-- *bottom (Required)*: The bottom margin of the plot area.  The height of the plot area will be calculated as SVG height - top - bottom.  This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.
+- *bottom (Required)*: The bottom margin of the plot area.  The height of the plot area will be calculated as SVG height - top - bottom.  This should be a positive number and can either be an integer or a string suffixed `px` to set absolute position in pixels, or it can be suffixed `%` to use a proportion of svg height.  Values may also be mixed in a comma separated list.  e.g. `"10%,20px"` will set the bottom margin to 10% of the svg height + 20 pixels.
 
 - *returns ([dimple.chart](dimple.chart))*: The chart parent to allow chaining if wanted.
 
