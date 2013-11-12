@@ -21,30 +21,6 @@ If you only intend to make use of dimple in your web page just include the follo
 
 You can then access the API from the dimple namespace.
 
-### Developing dimple ###
-
-If you want to contribute to the dimple code-base we recommend that you begin by [forking this repository] (/PMSI-AlignAlytics/dimple/fork "Fork Me").  
-
-Next you will need to install [node.js](http://nodejs.org/ "http://nodejs.org/"), if you are not already using it.  This is used for grunt (explained below) as well as running a web server for tests and hosting the examples in development.
-
-The final tool required is [grunt](http://gruntjs.com/ "http://gruntjs.com/") which we use to combine the source js files into a single distribution file.  Grunt is installed from the node.js shell using the command:
-
-    npm install -g grunt-cli
-
-Having installed grunt CLI, navigate to the root of the dimple repository in the node.js shell and install dependencies (defined in package.json) with the folowing command:
-
-    npm install
-
-This should install all prerequisites for development.  Once you have modified any of the source files `~/src/...` you should be able to recompile the JavaScript in `~/dist/` by running the following in the node.js shell from the root folder of the repository:
-
-    grunt
-
-To test your changes you can launch a node.js web server by running the following from the command prompt:
-
-    node app.js
-
-This will initialise a node.js webserver on port 3000.  You can therefore access your pages under `http://localhost:3000/` for example `http://localhost:3000/examples/bars_horizontal.html`. For any problems with this process, or any more advanced operations, please consult the websites of the relevant products.
-
 ### Object Model ###
 
 The dimple api uses a handful of fundamental objects for chart creation.  This is a deviation from the functional chaining pattern of d3, however it should be familiar to those of you coming from many other commercial charting applications.  
@@ -80,3 +56,28 @@ To demonstrate the brevity and simplicity of dimple once the data has been loade
     chart.draw();
 
 To see this and some other examples in action please check the [examples](http://dimplejs.org/examples_index.html "Examples") page.
+
+
+### Developing dimple ###
+
+If you want to contribute to the dimple code-base we recommend that you begin by [forking this repository] (/PMSI-AlignAlytics/dimple/fork "Fork Me").  
+
+Next you will need to install [node.js](http://nodejs.org/ "http://nodejs.org/"), if you are not already using it.  This is used for grunt (explained below) as well as running a web server for tests and hosting the examples in development.
+
+The final tool required is [grunt](http://gruntjs.com/ "http://gruntjs.com/") which we use to combine the source js files into a single distribution file.  Grunt is installed from the node.js shell using the command:
+
+    npm install -g grunt-cli
+
+Having installed grunt CLI, navigate to the root of the dimple repository in the node.js shell and install dependencies (defined in package.json) with the folowing command:
+
+    npm install
+
+This should install all prerequisites for development.  Once you have modified any of the source files `~/src/...` you should be able to recompile the JavaScript in `~/dist/` by running the following in the node.js shell from the root folder of the repository:
+
+    grunt
+
+To test your changes you can launch a node.js web server by running the following from the command prompt:
+
+    node app.js
+
+This will initialise a node.js webserver on port 3000.  You can therefore access your pages under `http://localhost:3000/` for example `http://localhost:3000/examples/bars_horizontal.html`. For any problems with this process, or any more advanced operations, please consult the websites of the relevant products.
