@@ -30,7 +30,7 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 - [dimple.chart.addTimeAxis(position, timeField, inputFormat, outputFormat)](#addTimeAxis)
 - [dimple.chart.addSeries(categoryFields, plotFunction, axes)](#addSeries)
 - [dimple.chart.assignColor(tag, fill, stroke, opacity)](#assignColor)
-- [dimple.chart.draw(duration)](#draw)
+- [dimple.chart.draw(duration, noDataChange)](#draw)
 - [dimple.chart.getColor(tag)](#getColor)
 - [dimple.chart.setBounds(x, y, width, height)](#setBounds)
 - [dimple.chart.setMargins(left, top, right, bottom)](#setMargins)
@@ -442,6 +442,8 @@ Example:
 <a name="draw"></a>**dimple.chart.draw(duration)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/draw.js) - The most essential method in the chart object, without calling this the chart will do nothing.  It is a full draw including all axes and series. This will also update a previously drawn chart.  Setting the duration will animate the series between the two states for the passed duration.  To perform a series of transitions easily you can set a [storyboard](#storyboard).
 
 - *duration (Optional)*: Defaults to 0. This is the number of milliseconds over which to transition from the state of the chart after the last draw and the new state.
+
+- *noDataChange (Optional)*: Defaults to false.  If true this will not recalculate the data.  This should only be called once draw has already been called and the data has not changed.  It is useful for resizing, where the chart needs to re-render but the data is the same.
 
 - *returns ([dimple.chart](dimple.chart))*: The chart parent to allow chaining if wanted.
 
