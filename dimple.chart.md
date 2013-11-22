@@ -439,7 +439,7 @@ Example:
 	myChart.assignColor("Coolio", "red", "black", 1);
 	myChart.draw();
 
-<a name="draw"></a>**dimple.chart.draw(duration)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/draw.js) - The most essential method in the chart object, without calling this the chart will do nothing.  It is a full draw including all axes and series. This will also update a previously drawn chart.  Setting the duration will animate the series between the two states for the passed duration.  To perform a series of transitions easily you can set a [storyboard](#storyboard).
+<a name="draw"></a>**dimple.chart.draw(duration, noDataChange)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/draw.js) - The most essential method in the chart object, without calling this the chart will do nothing.  It is a full draw including all axes and series. This will also update a previously drawn chart.  Setting the duration will animate the series between the two states for the passed duration.  To perform a series of transitions easily you can set a [storyboard](#storyboard).
 
 - *duration (Optional)*: Defaults to 0. This is the number of milliseconds over which to transition from the state of the chart after the last draw and the new state.
 
