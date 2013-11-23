@@ -502,7 +502,7 @@ Example:
 Example:
 
 	// Draw the chart whose plot area will fill the centre of the svg with a 100px margin all around
-	myChart.setMargin(100, 100, 100, 100); 
+	myChart.setMargins(100, 100, 100, 100); 
 
 <a name="setStoryboard"></a>**dimple.chart.setStoryboard(categoryFields, tickHandler)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setStoryboard.js) - Creates a [dimple.storyboard](dimple.storyboard) object which will automatically animate the chart across the values in a given dimension.  The tickHandler parameter will take an event handler which is fired everytime the frame changes.  
 
