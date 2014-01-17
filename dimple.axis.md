@@ -256,7 +256,7 @@ Example:
 	// Remove the title
 	myAxis.titleShape.remove();
 	
-<a name="tickFormat"></a>**dimple.axis.tickFormat** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - Formatting for the axis, defined as a string using the [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting) style.  
+<a name="tickFormat"></a>**dimple.axis.tickFormat** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - Formatting for the axis, defined as a string using the [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting) or [d3 formatting](https://github.com/PMSI-AlignAlytics/dimple/wiki/dimple.axis#wiki-tickFormat) style.  
 
 	// Display a measure axis' values as percentages 
 	myAxis.tickFormat = "%";
