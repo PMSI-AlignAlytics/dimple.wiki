@@ -72,11 +72,13 @@ Having installed grunt CLI, navigate to the root of the dimple repository in the
 
     npm install
 
-This should install all prerequisites for development.  Once you have modified any of the source files `~/src/...` you should be able to recompile the JavaScript in `~/dist/` by running the following in the node.js shell from the root folder of the repository:
+This should install all prerequisites for development.  Dimple uses continuous testing through grunt karma.  When developing dimple run:
 
-    grunt
+    grunt test
 
-To test your changes you can launch a node.js web server by running the following from the command prompt:
+This puts karma in continuous test mode.  It will run in the background and immediately raise an exception if you save a source file which breaks a unit test.
+
+To view an example and examine the affect of your changes you can launch a node.js web server by running the following from the command prompt:
 
     node app.js
 
