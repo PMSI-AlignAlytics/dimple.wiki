@@ -36,7 +36,7 @@ Example:
 		{ "Brand":"Uncoolio", "Region":"Nowhere", "Sales Volume":200 }
 	];
 	var hipOrDullData = dimple.filterData(myData, "Region", ["Hipsville", "Dullsville"]); // Rows 1, 2, 3 and 4
-	var coolData = dimple.filterData(myData, "Brand", "Coolio"); // Rows 1, 3, 4
+	var coolData = dimple.filterData(myData, "Brand", "Coolio"); // Rows 1, 3, 5
 	var coolAndHipData = dimple.filterData(dimple.filterData(myData, "Brand", "Coolio"), "Region", "Hipsville"); // Row 1 only
 
 
