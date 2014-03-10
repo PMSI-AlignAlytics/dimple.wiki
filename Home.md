@@ -83,3 +83,35 @@ To view an example and examine the affect of your changes you can launch a node.
     node app.js
 
 This will initialise a node.js webserver on port 3000.  You can therefore access your pages under `http://localhost:3000/` for example `http://localhost:3000/examples/bars_horizontal.html`. For any problems with this process, or any more advanced operations, please consult the websites of the relevant products.
+
+### Installing the examples ###
+
+If you do not wish to develop dimple but do want to play with the examples on your local machine, you must serve them over a web server.  There are many options available for doing this and if you have a preferred approach, please use it, otherwise I recommend node.js as a quick and free solution.  
+
+Begin by installing node.js from [here](http://nodejs.org/ "http://nodejs.org/").  
+
+Next, download the dimple example code (and other files) from [here](https://github.com/PMSI-AlignAlytics/dimple/zipball/master).  You will need to extract the contents of the zip file into a folder of your choice.  In this example I'll assume it is `C:\Temp\MyDimpleSite`
+
+Now launch your operating system's command line and navigate to your new folder.  For example if you are using Windows - launch cmd.exe and type:
+
+    cd\temp\mydimplesite
+
+Next you need to install all the application dependencies, which is as simple as typing the following in the command prompt:
+
+    npm install
+
+This should automatically install everything you need (Thanks node.js!). Then run the following:
+
+    node app.js
+
+Which will launch a node express web server on port 3000, whose configuration is in the app.js file.  This won't actually do anything visible, the cursor will go to the next line and happily blink there forever.
+
+Now you can browse the examples in your favourite browser.  So for the horizontal bars example use the following URL:
+
+    http://localhost:3000/examples/bars_horizontal.html
+
+This will serve the example file from your hard drive located at:
+
+    C:\Temp\MyDimpleSite\examples\bars_horizontal.html
+
+All of the examples on the dimple site will be located in this folder and can be accessed similarly.
