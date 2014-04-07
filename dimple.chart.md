@@ -182,7 +182,7 @@ Example:
 <a name="section-methods"></a>
 ### Methods ###
 
-<a name="addAxis"></a>**dimple.chart.addAxis(position, categoryFields, measure, timeField)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addAxis.js) - Add an axis to the chart.  This will insert a new axis object in the [axes](#axes) property.  It may be more simple to work with the helper methods [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addCategoryAxis](#addCategoryAxis), [addColorAxis](#addColorAxis) or  [addColorAxis](#addColorAxis).
+<a name="addAxis"></a>**dimple.chart.addAxis(position, categoryFields, measure, timeField)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addAxis.js) - Add an axis to the chart.  This will insert a new axis object in the [axes](#axes) property.  It may be more simple to work with the helper methods [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addCategoryAxis](#addCategoryAxis), [addColorAxis](#addColorAxis) or  [addLogAxis](#addLogAxis).
 
 - *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
 	
