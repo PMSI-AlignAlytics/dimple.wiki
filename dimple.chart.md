@@ -510,7 +510,7 @@ Example:
 
 - *tickHandler (Optional)*: A function to be called every time the chart updates.  A single parameter will be passed to the function containing a [dimple.eventArgs](dimple.eventArgs) object.
 
-- *returns ([dimple.storyboard](dimple.storyboard)*: The newly added storyboard object.
+- *returns ([dimple.storyboard](dimple.storyboard))*: The newly added storyboard object.
 
 Example:
 
