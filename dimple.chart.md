@@ -365,7 +365,7 @@ Example:
 
 - *timeField (Required)*: This should be a field name from the data.  The field should contain date values, its parsing and display can be controlled with the input and output format.
 
-- *inputFormat (Optional)*: This should take a string containing the format of the dates in the data source.  The format string should be built as described here [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting).  Although this is optional it is highly recommended, if not provided the browser default date parse will be used which is very inconsistent.
+- *inputFormat (Optional)*: This should take a string containing the format of the dates in the data source.  The format string should be built as described here [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting).  Although this is optional it is highly recommended for string values, if not provided the browser default date parse will be used which is very inconsistent.  Alternatively if you are passing epoch time you can use a null inputFormat and the dates will be parsed as epoch time integers, however this is epoch time as defined in JavaScript (milliseconds since epoch) not -the more common - Unix definition (seconds since epoch).  
 
 - *outputFormat (Optional)*: This should take a string containing the format of the dates as you wish to display them.  The format string should be built as described here [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting).  This is optional but by default the javascript default format is used which is the full ISO standard so you will probably want to specify a format here.
 
