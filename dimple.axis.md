@@ -266,7 +266,7 @@ Example:
 	// Create a time axis on the date field
 	myAxis.timeField = "Date";
 	
-<a name="dateParseFormat"></a>**dimple.axis.dateParseFormat** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The format of the data in the timeField, defined as a string using the [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting) style. This is not used for display like [tickFormat](#wiki-tickFormat), it should describe the way that dimple needs to parse the dates in the time field into dates.  If not provided the default Date.parse methods will be used which is not consistent across browsers.
+<a name="dateParseFormat"></a>**dimple.axis.dateParseFormat** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The format of the data in the timeField, defined as a string using the [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting) style. This is not used for display like [tickFormat](#wiki-tickFormat), it should describe the way that dimple needs to parse the dates in the time field into dates.  If null is used the dates will be parsed as epoch time integers, however this is epoch time as defined in JavaScript (milliseconds since epoch) not -the more common - Unix definition (seconds since epoch).  
 
 	// Parse English style dates (as opposed to the American style
 	myAxis.dateParseFormat = "%d/%m/%Y";
