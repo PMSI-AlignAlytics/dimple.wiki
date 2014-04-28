@@ -7,6 +7,8 @@ A legend object rendering a display of series values against colors.
 #####[Properties](#section-properties)#####
 
 - [dimple.legend.chart](#chart)
+- [dimple.legend.fontSize](#fontSize)
+- [dimple.legend.fontFamily](#fontFamily)
 - [dimple.legend.height](#height)
 - [dimple.legend.horizontalAlign](#horizontalAlign)
 - [dimple.legend.series](#series)
@@ -37,6 +39,16 @@ A legend object rendering a display of series values against colors.
 <a name="section-properties"></a>
 ### Properties ###
 
+<a name="fontSize"></a>**dimple.legend.fontSize** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/legend/begin.js) - This is `10px` by default as of version 2.  In order to get the dimple version 1 handling (where fonts are resized according to the chart size) set this to `"auto"`.  Otherwise any valid CSS font-size string may be passed.
+
+	// Let's keep it old skool
+	myLegend.fontSize = "auto";
+
+<a name="fontFamily"></a>**dimple.legend.fontFamily** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/legend/begin.js) - This is `sans-serif` by default, any CSS font-family is valid here.  Changing this will override the font used for axes.
+
+	// Use a serif font for this axis
+	myLegend.fontFamily = "serif";
+    
 <a name="height"></a>**dimple.legend.height**: The maximum vertical bounds of the legend in pixels.  Any elements which fall outside this bound will not be rendered.
 
 Example:

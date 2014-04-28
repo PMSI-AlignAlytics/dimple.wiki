@@ -80,6 +80,16 @@ Example:
 	// Get myChart via the storyboard
 	console.log(myStoryboard.chart);
 
+<a name="fontSize"></a>**dimple.storyboard.fontSize** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/storyboard/begin.js) - This is `10px` by default as of version 2.  In order to get the dimple version 1 handling (where fonts are resized according to the chart size) set this to `"auto"`.  Otherwise any valid CSS font-size string may be passed.
+
+	// Let's keep it old skool
+	myStoryboard.fontSize = "auto";
+
+<a name="fontFamily"></a>**dimple.storyboard.fontFamily** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/storyboard/begin.js) - This is `sans-serif` by default, any CSS font-family is valid here.  Changing this will override the font used for axes.
+
+	// Use a serif font for this axis
+	myStoryboard.fontFamily = "serif";
+    
 <a name="frameDuration"></a>**dimple.storyboard.frameDuration** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/storyboard/begin.js) - The duration of the frame in milliseconds.  This will be the length of each individual frame in an animation or the time to transition states if changing frames manually.
 
 Example:

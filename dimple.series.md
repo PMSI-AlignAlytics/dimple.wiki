@@ -11,6 +11,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 - [dimple.series.c](#c)
 - [dimple.series.categoryFields](#categoryFields)
 - [dimple.series.chart](#chart)
+- [dimple.series.data](#data)
 - [dimple.series.lineMarkers](#lineMarkers)
 - [dimple.series.lineWeight](#lineWeight)
 - [dimple.series.plot](#plot)
@@ -24,6 +25,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 
 - [dimple.series.addEventHandler(event, handler)](#addEventHandler)
 - [dimple.series.addOrderRule(ordering, desc)](#addOrderRule)
+- [dimple.series.getTooltipText(e)](#getTooltipText)
 
 <a name="section-constructor"></a> 
 ### Constructor ###
@@ -145,6 +147,12 @@ Example:
 	// Set the series to stack values
 	mySeries.stacked = true;
 
+<a name="data"></a>**dimple.series.data** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - If set, this will override the chart data (if provided). This means different data may be drawn on each axis.
+
+Example:
+
+	// Override the chart data
+	mySeries.data = [{"Min": 0.2}, {"Average": 0.72}, {"Max": 0.9}];
 
 <a name="x"></a>**dimple.series.x** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - The [axis](dimple.axis) used to determine the horizontal positioning of the datapoints in the series.  This must be an axis which belongs to the passed chart and has its position property set to "x".
 
@@ -212,4 +220,19 @@ Example:
 	var mySeries = myChart.addSeries("Country", dimple.plot.bar);
 	// Order countries by continent alphabetically, and then by GDP descending within each continent.
 	myStoryboard.addOrderRule("Continent");
+    
+    
+<a name="getTooltipText(e)"></a>**dimple.series.getTitleText(e)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/methods/getTooltipText.js) - This method is not exposed with the intention of users calling it outside dimple, however it is very useful as an overridable value if you wish to provide your own text for tooltips.  The parameter e will receive an [dimple.eventArgs](dimple.eventArgs) object containing information about the hovered element.  The function should return a string array for display in the tooltip.  Each element in the array represents a single line
+
+Example:
+
+	// Use a custom tooltip
+    mySeries.getTooltipText = function (e) {
+    	return [
+        	"Whatever mixtape cray keffiyeh street art jean shorts. Mumblecore direct trade hella, ",
+            "selvage biodiesel before they sold out cardigan kitsch tattooed quinoa Banksy forage ",
+            "kogi. DIY ugh keytar bicycle rights try-hard ennui. Cosby sweater PBR squid distillery ",
+            "art party. Umami kogi Helvetica, locavore authentic ennui 3."
+        ];
+    };
 	myStoryboard.addOrderRule("GDP", true);

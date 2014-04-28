@@ -184,7 +184,7 @@ Example:
 
 <a name="addAxis"></a>**dimple.chart.addAxis(position, categoryFields, measure, timeField)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addAxis.js) - Add an axis to the chart.  This will insert a new axis object in the [axes](#axes) property.  It may be more simple to work with the helper methods [addMeasureAxis](#addMeasureAxis), [addPctAxis](#addPctAxis), [addCategoryAxis](#addCategoryAxis), [addTimeAxis](#addTimeAxis), [addColorAxis](#addColorAxis) or  [addLogAxis](#addLogAxis).
 
-- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+- *position (Required)*: Either a string value indicating the positioning of the axis or a reference to another axis. If a string value is passed it must be one of the following values:
 	
 	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
 	
@@ -193,6 +193,8 @@ Example:
 	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot.bubble) plots.
 	
 	-	"c": This provides an axis for dynamically coloring a series based on a measure value.  This requires at least a measure to be set, and will often require the axis [colors](dimple.axis#wiki-colors) property to be set.  Adding a color axis is easier via the [addColorAxis](#addColorAxis) helper method. 
+
+  If a reference to another axis is passed, both must be of the same type.  In which case the axis will span values encompassing both sets.  This can be used - for example - to have 2 measure dimensions drawn on the same axis.
 
 - *categoryFields (Optional)*: Although the categoryFields and measure parameters are optional at least 1 must be provided. Either a single string value or an array of string values will be accepted for categoryFields. The following options are accepted values for categoryFields:
 	
@@ -221,9 +223,11 @@ The other possible parameter combination not discussed above is to provide both 
 Example:
 
 	// Add a Brand ordinal axis on "x"
-	myChart.addAxis("x", "Brand", null);
+	var brandAxis = myChart.addAxis("x", "Brand", null);
 	// Add a Sales Volume linear numerical axis on "y"
-	myChart.addAxis("y", null, "Sales Volume");
+	var volumeAxis = myChart.addAxis("y", null, "Sales Volume");
+    // Draw Sales Value against the same Y axis
+    var valueAxis = myChart.addAxis(volume, null, "Sales Value");
 
 <a name="addColorAxis"></a>**dimple.chart.addColorAxis(measure, colors)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addColorAxis.js) - Add a color axis to the chart.  A color axis provides dynamic coloring for series.  The way that the colors are applied is determined by the colors parameter explained below.
 
@@ -246,11 +250,14 @@ Example:
 
 <a name="addCategoryAxis"></a>**dimple.chart.addCategoryAxis(position, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addCategoryAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and one or two categoryFields and creates an ordinal axis for the given field(s).
 
-- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+- *position (Required)*: Either a string value indicating the positioning of the axis or a reference to another axis. If a string is passed it must be one of the following values:
 	
 	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
 	
 	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
+
+  If a reference is passed, it must be a reference to another category axis, in which case a single category axis will be
+  drawn with all distinct points from both axis categories drawn.
 
 - *categoryFields (Required)*: Either a single string value or an array of string values will be accepted for categoryFields. The following options are accepted values for categoryFields:
 	
@@ -292,13 +299,15 @@ Example:
 
 <a name="addLogAxis"></a>**dimple.chart.addLogAxis(position, measure, logBase)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addLogAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes a position and a measure and creates a non-linear numerical axis for the given measure field.  By default the axis will be base 10 but if an alternative log base is supplied, that will be used instead.  Log axes are excellent for comparing trends of small and large series, however use with care, they can create charts which are misleading at first glance particularly if used with stacked series.
 
-- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+- *position (Required)*: Either a string value indicating the positioning of the axis or a reference of another log axis. If a string is passed, it must be one of the following values:
 	
 	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
 	
 	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
 	
 	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot#wiki-bubble) plots.
+
+  If a reference to another axis is passed, both must be of the same type.  In which case the axis will span values encompassing both sets.  This allows a log axis to be drawn combining two measure dimensions
 
 - *measure (Required)*: This should be a field name from the data.  If the field contains numerical values they will be aggregated, if it contains any non-numeric values the distinct count of values will be used.
 
@@ -313,13 +322,15 @@ Example:
 
 <a name="addMeasureAxis"></a>**dimple.chart.addMeasureAxis(position, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addMeasureAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and a measure and creates a linear numerical axis for the given measure field.
 
-- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+- *position (Required)*: Either a string value indicating the positioning of the axis or a reference of another log axis. If a string is passed, it must be one of the following values:
 	
 	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
 	
 	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
 	
 	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot#wiki-bubble) plots.
+
+  If a reference to another axis is passed, both must be of the same type.  In which case the axis will span values encompassing both sets.  This allows a measure axis to be drawn combining two measure dimensions
 
 - *measure (Required)*: This should be a field name from the data.  If the field contains numerical values they will be aggregated, if it contains any non-numeric values the distinct count of values will be used.
 
@@ -334,7 +345,7 @@ Example:
 
 <a name="addPctAxis"></a>**dimple.chart.addPctAxis(position, measure, categories)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addPctAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This can take just a position and a measure and creates a proportional numerical axis for the given measure field (equivalent to using [addMeasureAxis](#addMeasureAxis) and setting the [showPercent](dimple.axis#wiki-showPercent) property of the axis to true). Alternatively if any category fields are provided in the third parameter it will create a mekko axis.
 
-- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+- *position (Required)*: Either a string value indicating the positioning of the axis or a reference of another log axis. If a string is passed, it must be one of the following values:
 	
 	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
 	
@@ -342,6 +353,8 @@ Example:
 	
 	-	"z": Creates an axis for determining scale of elements. This axis does not render any visual elements and currently only affects [bubble](dimple.plot#wiki-bubble) plots.
 
+  If a reference to another axis is passed, both must be of the same type.  In which case the axis will span values encompassing both sets.  This allows a percentage axis to be drawn combining two measure dimensions
+  
 - *measure (Required)*: This should be a field name from the data.  If the field contains numerical values they will be aggregated, if it contains any non-numeric values the distinct count of values will be used.
 
 - *categories (Optional)*: If provided this generates a mekko axis where each category is sized according to its propotion based on the provided measure.
@@ -357,13 +370,15 @@ Example:
 
 <a name="addTimeAxis"></a>**dimple.chart.addTimeAxis(position, timeField, inputFormat, outputFormat)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addTimeAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes a position and a date field to create a time axis.  Input and output formats can also be specified.
 
-- *position (Required)*: A string value indicating the positioning of the axis. It must be one of the following values:
+- *position (Required)*: Either a string value indicating the positioning of the axis or a reference of another log axis. If a string is passed, it must be one of the following values:
 	
 	-	"x": Creates an axis for determining horizontal positioning. The first x axis created will cross the first y axis at zero.  The second will be positioned at the top of the chart.  Any further x axes will be hidden but can still be used for positioning.  
 	
 	-	"y": Creates an axis for determining vertical positioning. The first y axis created will cross the first x axis at zero.  The second will be positioned at the right of the chart.  Any further y axes will be hidden but can still be used for positioning.  
 
 - *timeField (Required)*: This should be a field name from the data.  The field should contain date values, its parsing and display can be controlled with the input and output format.
+
+  If a reference to another axis is passed, both must be of the same type.  In which case the axis will span values encompassing both sets.  This allows a time axis to be drawn combining two date dimensions and the axis will be drawn from the earliest to the latest period of both sets.
 
 - *inputFormat (Optional)*: This should take a string containing the format of the dates in the data source.  The format string should be built as described here [d3 time formatting](https://github.com/mbostock/d3/wiki/Time-Formatting).  Although this is optional it is highly recommended for string values, if not provided the browser default date parse will be used which is very inconsistent.  Alternatively if you are passing epoch time you can use a null inputFormat and the dates will be parsed as epoch time integers, however this is epoch time as defined in JavaScript (milliseconds since epoch) not -the more common - Unix definition (seconds since epoch).  
 

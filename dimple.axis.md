@@ -9,6 +9,9 @@ A chart can include as many axes as are required. Only the first 2 x-axes and th
 - [dimple.axis.categoryFields](#categoryFields)
 - [dimple.axis.chart](#chart)
 - [dimple.axis.colors](#colors)
+- [dimple.axis.clamp](#clamp)
+- [dimple.axis.fontSize](#fontSize)
+- [dimple.axis.fontFamily](#fontFamily)
 - [dimple.axis.gridlineShapes](#gridlineShapes)
 - [dimple.axis.hidden](#hidden)
 - [dimple.axis.logBase](#logBase)
@@ -22,8 +25,10 @@ A chart can include as many axes as are required. Only the first 2 x-axes and th
 - [dimple.axis.titleShape](#titleShape)
 - [dimple.axis.tickFormat](#tickFormat) 
 - [dimple.axis.timeField](#timeField) 
+- [dimple.axis.title](#title) 
 - [dimple.axis.floatingBarWidth](#floatingBarWidth) 
 - [dimple.axis.dateParseFormat](#dateParseFormat) 
+- [dimple.axis.ticks](#ticks)
 - [dimple.axis.timePeriod](#timePeriod) 
 - [dimple.axis.timeInterval](#timeInterval) 
 - [dimple.axis.useLog](#useLog)
@@ -123,6 +128,21 @@ Example:
 
 	// Create a Red, Amber, Green scale on Sales Volume using slightly muted colors
 	myAxis.colors = ["#DA9694", "#FABF8F", "#C4D79B"];
+	
+<a name="clamp"></a>**dimple.axis.clamp** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - This is true by default meaning that the axis will not draw elements outside itself.  If set to false values can spill off the end of the axis.
+
+	// I want an axis which gives 110%
+	myAxis.clamp = false;
+
+<a name="fontSize"></a>**dimple.axis.fontSize** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - This is `10px` by default as of version 2.  In order to get the dimple version 1 handling (where fonts are resized according to the chart size) set this to `"auto"`.  Otherwise any valid CSS font-size string may be passed.
+
+	// Let's keep it old skool
+	myAxis.fontSize = "auto";
+
+<a name="fontFamily"></a>**dimple.axis.fontFamily** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - This is `sans-serif` by default, any CSS font-family is valid here.  Changing this will override the font used for axes.
+
+	// Use a serif font for this axis
+	myAxis.fontFamily = "serif";
 
 <a name="gridlineShapes"></a>**dimple.axis.gridlineShapes** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - This is intended as a read only property and will be populated during the axis draw to return all the visual elements for the axis gridlines.  This makes it easy to edit visual elements using [raw d3](http://d3js.org "raw d3") capabilities.
 
@@ -249,6 +269,11 @@ Example:
 	myChart.addSeries("Brand", dimple.plot.bar);
 	myChart.draw();
 	
+<a name="title"></a>**dimple.axis.title** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - This allows you to override the default titles for axes.  The default value is `undefined` causing the name of the axis dimension(s) to be used as the title.  Alternatively setting this to `null` will cause no title to be rendered.  Or the value can be set to any string and that string will be rendered instead
+
+	// Change the title text
+	myAxis.title = "My Awesome New Title";
+    
 <a name="titleShape"></a>**dimple.axis.titleShape** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - Once the chart is drawn and this axis is rendered, the titleShape property will contain the svg element for the title allowing you to use standard javascript or [d3](http://d3js.org) to manipulate it.
 
 	// Draw the chart
@@ -261,6 +286,11 @@ Example:
 	// Display a measure axis' values as percentages 
 	myAxis.tickFormat = "%";
 	
+<a name="ticks"></a>**dimple.axis.ticks** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The default value is 10 but this can be changed to any integer to determine the number of ticks drawn on the axis.
+
+	// Space out the axis a bit
+	myAxis.ticks = 5;
+
 <a name="timeField"></a>**dimple.axis.timeField** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axis/begin.js) - The field in the data with whose values you would like to draw a time axis. The field should contain date values, its parsing can be controlled with the [dateParseFormat](#wiki-dateParseFormat).
 
 	// Create a time axis on the date field
