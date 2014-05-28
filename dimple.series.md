@@ -14,7 +14,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 - [dimple.series.data](#data)
 - [dimple.series.lineMarkers](#lineMarkers)
 - [dimple.series.lineWeight](#lineWeight)
-- [dimple.series.plot](#plot)
+- [dimple.series.plotFunction](#plotFunction)
 - [dimple.series.shapes](#shapes)
 - [dimple.series.stacked](#stacked)
 - [dimple.series.x](#x)
