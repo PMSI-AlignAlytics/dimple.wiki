@@ -2,7 +2,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 
 #####[Constructor](#section-constructor)#####
 
-- [dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateFunction, stacked)](#constructor "dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateFunction, stacked)")
+- [dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateMethod, stacked)](#constructor "dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateMethod, stacked)")
 
 #####[Properties](#section-properties)#####
 
@@ -30,7 +30,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 <a name="section-constructor"></a> 
 ### Constructor ###
 
-<a name="constructor"></a>**dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateFunction, stacked)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Initialise the series object for a specific chart and some specific axes. While the series can be created using its constructor, it is advisable to use the factory method in the chart object ([addSeries](dimple.chart#wiki-addSeries)) as this will add it to the chart collection as well as constructing the object. And it will take care of some additional tasks such as mapping axes.
+<a name="constructor"></a>**dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateMethod, stacked)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Initialise the series object for a specific chart and some specific axes. While the series can be created using its constructor, it is advisable to use the factory method in the chart object ([addSeries](dimple.chart#wiki-addSeries)) as this will add it to the chart collection as well as constructing the object. And it will take care of some additional tasks such as mapping axes.
 
 - *chart (Required)*: The [dimple.chart](dimple.chart) object to which the series will be connected.  As well as the chart being passed here, it must also have this series in its [series](dimple.chart#wiki-series) collection.
 
@@ -51,7 +51,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 
 - *plotFunction (Required)*: This should be one of the static objects from the [dimple.plot](dimple.plot) namespace.  This determines the way in which the series is rendered.
 
-- *aggregateFunction (Required)*: This should be one of the static objects from the [dimple.aggregateFunction](dimple.aggregateFunction) namespace.  This determines the way in which data values are aggregated when calculating the series.
+- *aggregateMethod (Required)*: This should be one of the static objects from the [dimple.aggregateMethod](dimple.aggregateMethod) namespace.  This determines the way in which data values are aggregated when calculating the series.
 
 - *stacked (Required)*: It should be a boolean value indicating whether the series should stack up against a category axis, or whether it should calculate an independent value for each data point.
 
@@ -62,17 +62,17 @@ Example:
 	var x = myChart.addCategoryAxis("x", "Brand");
 	var y = myChart.addMeasureAxis("y", "Sales Volume");
 	// Add a bar series of average sales volume by brand
-	myChart.series.push(new dimple.series(myChart, ["Brand"], x, y, null, null, dimple.plot.bar, dimple.aggregateFunction.avg, true));
+	myChart.series.push(new dimple.series(myChart, ["Brand"], x, y, null, null, dimple.plot.bar, dimple.aggregateMethod.avg, true));
 
 <a name="section-properties"></a> 
 ### Properties ###
 
-<a name="aggregate"></a>**dimple.series.aggregate** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This should be one of the static objects from the [dimple.aggregateFunction](dimple.aggregateFunction) namespace.  This determines the way in which data values are aggregated when calculating the series.
+<a name="aggregate"></a>**dimple.series.aggregate** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This should be one of the static objects from the [dimple.aggregateMethod](dimple.aggregateMethod) namespace.  This determines the way in which data values are aggregated when calculating the series.
 
 Example:
 
 	// Set the series to calculate a mean value
-	mySeries.aggregate = dimple.aggregateFunction.avg;
+	mySeries.aggregate = dimple.aggregateMethod.avg;
 
 <a name="barGap"></a>**dimple.series.barGap** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This is a floating point number between 0 and 0.99 which determines the percentage of a bars allocated space on an ordinal axis which will be used for a gap.  Setting to 0 will leave no gap between bars while 0.99 will cause the bars to render as hairlines with large gaps.  The default is 0.4, meaning bars are 60% of the range band with a 40% gap between (20% on either side of each bar).
 
