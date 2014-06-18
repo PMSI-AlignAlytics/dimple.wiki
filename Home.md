@@ -17,7 +17,7 @@ The dimple api is tested against Firefox, Chrome, Safari and IE9. It's browser s
 If you only intend to make use of dimple in your web page just include the following script references:
 
     <script src="http://d3js.org/d3.v3.min.js"></script>
-    <script src="http://dimplejs.org/dist/dimple.v1.min.js"></script>
+    <script src="http://dimplejs.org/dist/dimple.v2.0.0.min.js"></script>
 
 You can then access the API from the dimple namespace.
 
