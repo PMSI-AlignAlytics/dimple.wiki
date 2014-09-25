@@ -181,7 +181,7 @@ Example:
 <a name="section-methods"></a>
 ### Methods ###
 
-<a name="addEventHandler"></a>**dimple.chart.addEventHandler(event, handler)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/axes/public/addEventHandler.js) - Provide a handler against an event.  A single event can be given multiple handlers however execution precedence cannot be guaranteed.  The event parameter is the event registered against all data points in the series.  The handler will be executed whenever any of them raise the specified event.  The parameters are as follows:
+<a name="addEventHandler"></a>**dimple.series.addEventHandler(event, handler)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/methods/addEventHandler.js) - Provide a handler against an event.  A single event can be given multiple handlers however execution precedence cannot be guaranteed.  The event parameter is the event registered against all data points in the series.  The handler will be executed whenever any of them raise the specified event.  The parameters are as follows:
 
 - *event (Required)*: A string value indicating the mouse event to be handled.  This will handle any event handled by a d3 SVG object.  All possible values at time of writing are shown below, however any new ones will also be handled:
 	
