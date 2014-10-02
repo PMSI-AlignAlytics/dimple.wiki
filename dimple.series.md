@@ -222,7 +222,7 @@ Example:
 	myStoryboard.addOrderRule("Continent");
     
     
-<a name="getTooltipText(e)"></a>**dimple.series.getTitleText(e)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/methods/getTooltipText.js) - This method is not exposed with the intention of users calling it outside dimple, however it is very useful as an overridable value if you wish to provide your own text for tooltips.  The parameter e will receive an [dimple.eventArgs](dimple.eventArgs) object containing information about the hovered element.  The function should return a string array for display in the tooltip.  Each element in the array represents a single line
+<a name="getTooltipText(e)"></a>**dimple.series.getTooltipText(e)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/methods/getTooltipText.js) - This method is not exposed with the intention of users calling it outside dimple, however it is very useful as an overridable value if you wish to provide your own text for tooltips.  The parameter e will receive an [dimple.eventArgs](dimple.eventArgs) object containing information about the hovered element.  The function should return a string array for display in the tooltip.  Each element in the array represents a single line
 
 Example:
 
