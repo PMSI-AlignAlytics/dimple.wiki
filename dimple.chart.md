@@ -9,10 +9,12 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 - [dimple.chart.axes](#axes)
 - [dimple.chart.data](#data)
 - [dimple.chart.defaultColors](#defaultColors)
+- [dimple.chart.ease](#ease)
 - [dimple.chart.height](#height)
 - [dimple.chart.legends](#legends)
 - [dimple.chart.noFormats](#noFormats)
 - [dimple.chart.series](#series)
+- [dimple.chart.staggerDraw](#staggerDraw)
 - [dimple.chart.storyboard](#storyboard)
 - [dimple.chart.svg](#svg)
 - [dimple.chart.width](#width)
@@ -94,6 +96,27 @@ Example:
 		new dimple.color("#EEEEEE")
 	]; 
 
+<a name="ease"></a>**dimple.chart.ease** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - Set the ease to be used for the chart's transitions. It is a property which should receive a string value for the required ease. The following options are supported:
+
+* linear
+* poly
+* quad
+* cubic
+* sin
+* exp
+* circle
+* elastic
+* back
+* bounce
+
+Here is an [example] (http://dimplejs.org/adhoc_viewer.html?id=adhoc_bounce_stagger) of the effect in action.
+
+Example:
+
+	// Add a bounce animation to the chart
+	myChart.ease = "bounce";
+        myChart.draw(1000);
+
 <a name="height"></a>**dimple.chart.height** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - The height of the chart's plot area within the SVG object in pixels. This should be a positive number.  By default this is initialised at 80% of the SVG height.  Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. This can be set directly, or via the [setBounds](#setBounds) method.
 
 Example:
@@ -128,6 +151,14 @@ Example:
 	myChart.addSeries("Brand", dimple.plot.line);
 	myChart.series.splice(1, 1);
 
+<a name="staggerDraw"></a>**dimple.chart.staggerDraw** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - If animating a chart, certain plot types support staggered drawing which means animations are staggered slightly from left to right.  This is a boolan property which is false by default. The staggering can be seen [here](http://dimplejs.org/adhoc_viewer.html?id=adhoc_bounce_stagger).
+
+Example:
+
+	// Add a bounce animation to the chart and stagger drawing
+	myChart.ease = "bounce";
+	myChart.staggerDraw = true;
+        myChart.draw(1000);
 
 <a name="storyboard"></a>**dimple.chart.storyboard** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - A [dimple.storyboard](dimple.storyboard) object which will automatically animate the chart across the values in a given dimension.  This can be set either directly with the storyboard [constructor](dimple.storyboard#wiki-constructor) or using the [setStoryboard](#setStoryboard) method. The recommended approach is to use [setStoryboard](#setStoryboard).
 
