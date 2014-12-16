@@ -7,6 +7,7 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 #####[Properties](#section-properties)#####
 
 - [dimple.chart.axes](#axes)
+- [dimple.chart.customClassList](#customClassList)
 - [dimple.chart.data](#data)
 - [dimple.chart.defaultColors](#defaultColors)
 - [dimple.chart.ease](#ease)
@@ -31,8 +32,10 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 - [dimple.chart.addPctAxis(position, measure, categories)](#addPctAxis)
 - [dimple.chart.addTimeAxis(position, timeField, inputFormat, outputFormat)](#addTimeAxis)
 - [dimple.chart.addSeries(categoryFields, plotFunction, axes)](#addSeries)
+- [dimple.chart.assignClass(tag, css)](#assignClass)
 - [dimple.chart.assignColor(tag, fill, stroke, opacity)](#assignColor)
 - [dimple.chart.draw(duration, noDataChange)](#draw)
+- [dimple.chart.getClass(tag)](#getClass)
 - [dimple.chart.getColor(tag)](#getColor)
 - [dimple.chart.setBounds(x, y, width, height)](#setBounds)
 - [dimple.chart.setMargins(left, top, right, bottom)](#setMargins)
@@ -70,6 +73,54 @@ Example:
 	console.log(myChart.axes.length); // Logs 0
 	myChart.addMeasureAxis("x", "Sales Volume");
 	console.log(myChart.axes.length); // Logs 1
+
+<a name="customClassList"></a>**dimple.chart.customClassList** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/customClassList.js) - An object as follows, whose values can be changed to reclass objects differently.  This is required so that element sizing is based on the classed formats.  The default values are as follows:
+
+    {
+        axisLine: 'dimple-custom-axis-line',
+        axisLabel: 'dimple-custom-axis-label',
+        axisTitle: 'dimple-custom-axis-title',
+        tooltipBox: 'dimple-custom-tooltip-box',
+        tooltipLabel: 'dimple-custom-tooltip-label',
+        lineMarker: 'dimple-custom-line-marker',
+        legendLabel: 'dimple-custom-legend-label',
+        legendKey: 'dimple-custom-legend-key',
+        areaSeries: 'dimple-custom-series-area',
+        barSeries: 'dimple-custom-series-bar',
+        bubbleSeries: 'dimple-custom-series-bubble',
+        lineSeries: 'dimple-custom-series-line',
+        pieSeries: 'dimple-custom-series-pie',
+        gridline: 'dimple-custom-gridline',
+        colorClasses: [
+            'dimple-custom-format-1',
+            'dimple-custom-format-2',
+            'dimple-custom-format-3',
+            'dimple-custom-format-4',
+            'dimple-custom-format-5',
+            'dimple-custom-format-6',
+            'dimple-custom-format-7',
+            'dimple-custom-format-8',
+            'dimple-custom-format-9',
+            'dimple-custom-format-10'
+        ]    
+    }
+
+The values are assigned to the following:
+- `axisLine` - The axis path and the tick lines
+- `axisLabel` - The labels along the axis
+- `axisTitle` - The axis title
+- `tooltipBox` - The rectangle surrounding the tooltip
+- `tooltipLabel` - The text in the tooltip
+- `lineMarker` - The line markers for area or line series
+- `legendLabel` - The text in the legend
+- `legendKey` - The colour in the legend
+- `areaSeries` - The series objects for an area series
+- `barSeries` - The series objects for a bar series 
+- `bubbleSeries` - The series objects for a bubble series
+- `lineSeries` - The series objects for a line series
+- `pieSeries` - The series objects for a pie series
+- `gridline` - The gridline objects
+- `colorClasses` - An array of classes which are associated with string series values in the same way as colors.  When every class has been assigned the first one will be used again.  You can specify as many classes in the array as you wish.
 
 <a name="data"></a>**dimple.chart.data** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/begin.js) - The data on which this chart will be based.  This will be set by the constructor but can be changed via this property, for example when filtering and redrawing the chart. It must be a flat JSON table in which the rows are consistent and each field is a simple type.  It does not currently support nested objects.  The best way to get data in this format is using the [d3 data request methods](/mbostock/d3/wiki/Requests#convenience-methods) but it can be hard-coded JSON if you are just playing.  
 
@@ -463,6 +514,24 @@ Example:
 	myChart.addSeries("Brand", dimple.plot.bar, [x, y1]);
 	myChart.addSeries("Brand", dimple.plot.line, [x, y2]);
 
+<a name="assignClass"></a>**dimple.chart.assignClass(tag, css)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/assignClass.js) - Associate a specific class with a passed string value.  Setting this against a series value will cause any series using that value to class.
+
+- *tag (Required)*: A string value against which to assign the passed class.  To associate the class with elements on the chart this should be the series value (e.g. if drawing a series of bars for each day of the week, assigning a class to the "Wednesday" tag would cause that item to be specifically classed).
+
+- *css (Required)*: A class string with which to decorate the series points matching the passed tag.  This can be any standard class or space delimited list of classes.  e.g. "my-series" or "my-series your-series"
+
+- *returns (string)*: The newly assigned class.
+
+Example:
+
+	// Draw a bar chart and decorate the Coolio brand with special class
+	var myChart = new dimple.chart(svg, data);
+	myChart.addCategoryAxis("x", "Region");
+	myChart.addMeasureAxis("y", "Sales Volume");
+	myChart.addSeries("Brand", dimple.plot.bar);
+	myChart.assignClass("Coolio", "special-class");
+	myChart.draw();
+
 <a name="assignColor"></a>**dimple.chart.assignColor(tag, fill, stroke, opacity)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/assignColor.js) - Associate a specific color with a passed string value.  Setting this against a series value will cause any series using that value to color with the given fill and stroke.  The only exception to this is where the series is also under the influence of a color axis.
 
 - *tag (Required)*: A string value against which to assign the passed color.  To associate the color with elements on the chart this should be the series value (e.g. if drawing a series of bars for each day of the week, assigning a color to the "Wednesday" tag would cause that item to be specifically colored).
@@ -512,6 +581,17 @@ Example:
 
 	// Get the fill color for the Coolio brand
 	console.log(mychart.getColor("Coolio").fill);
+
+<a name="getClass"></a>**dimple.chart.getClass(tag)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/getClass.js) - Associate a class with a passed string value if one has not been assigned, otherwise return a previously assigned class.  The class will be automatically assigned from the [customClassList.colorClasses](#customClassList) collection.
+
+- *tag (Required)*: A string value against which to retrieve a class.  Within the lifetime of the chart object, this will always return the same class from the [customClassList.colorClasses](#customClassList) for the same tag (unless you override the assigned class with [assignClass](#assignClass)).  It will **not** necessarily return the same class across different chart lives, as the class is assigned to the next unused class during the first request.
+
+- *returns (string)*: The newly allocated class.
+
+Example:
+
+	// Get the class for the Coolio brand
+	console.log(mychart.getClass("Coolio"));
 
 <a name="setBounds"></a>**dimple.chart.setBounds(x, y, width, height)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/setBounds.js) - Set the size of the plot within the svg. Assign the bounds of the chart plot area within the svg. Values may either be pixels or percent of the relevant svg bound (i.e. x and width are percentages of svg width, the others are of height). Please note, this is the bounds of the plot area, **not** all chart  components. Some chart elements (such as axis text) will surround the plot area. 
 
