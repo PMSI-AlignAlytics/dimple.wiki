@@ -18,9 +18,9 @@ This is the root object, it has no constructor, it's methods are static helper m
 - *filterValues (Required)*: One or more values by which to filter the dataset.  Only rows whose values in the field column match one of the filter values passed will be returned.  This can be either a single value or an array of values.
 
 
-	- Array of field names - e.g. `dimple.filterData(myData, Brand, ["Coolio", "Uncoolio"]);` only rows where the brand is either 'Coolio' or 'Uncoolio' will be returned.
+	- Array of field values- e.g. `dimple.filterData(myData, Brand, ["Coolio", "Uncoolio"]);` only rows where the brand is either 'Coolio' or 'Uncoolio' will be returned.
 	
-	- Single field name - e.g. `dimple.filterData(myData, Brand, "Coolio");` only rows where the brand is 'Coolio' will be returned.
+	- Single field value - e.g. `dimple.filterData(myData, Brand, "Coolio");` only rows where the brand is 'Coolio' will be returned.
 
 - *returns (JSON data)*: A subset of the passed data filtered as described above.
 
