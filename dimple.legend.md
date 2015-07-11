@@ -16,6 +16,8 @@ A legend object rendering a display of series values against colors.
 - [dimple.legend.width](#width)
 - [dimple.legend.x](#x)
 - [dimple.legend.y](#y)
+- [dimple.legend.horizontalPadding](#horizontalPadding)
+- [dimple.legend.verticalPadding](#verticalPadding)
 
 <a name="section-constructor"></a> 
 ### Constructor ###
@@ -100,3 +102,17 @@ Example:
 
 	// Set the legend to render 10 pixels from the top edge of the svg
 	myLegend.y = 10;
+
+<a name="horizontalPadding"></a>**dimple.legend.horizontalPadding**: The horizontal distance between legend entries. Basically a `rightPadding` if the [horizontalAlign](#horizontalAlign) property is set to `left` and a `leftPadding` if the [horizontalAlign](#horizontalAlign) property is set to `right`.
+
+Example:
+
+	// Increase the horizontal distance between legend entries to 30 pixels
+	myLegend.horizontalPadding = 30;
+
+<a name="verticalPadding"></a>**dimple.legend.verticalPadding**: The vertical distance between legend entries. Basically a `bottomPadding`, but named differently to be consistent with the [horizontalPadding](#horizontalPadding) property.
+
+Example:
+
+	// Increase the vertical distance between legend entries to 10 pixels
+	myLegend.verticalPadding = 10;
