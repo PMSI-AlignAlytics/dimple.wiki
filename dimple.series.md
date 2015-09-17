@@ -30,7 +30,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 <a name="section-constructor"></a> 
 ### Constructor ###
 
-<a name="constructor"></a>**dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateMethod, stacked)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Initialise the series object for a specific chart and some specific axes. While the series can be created using its constructor, it is advisable to use the factory method in the chart object ([addSeries](dimple.chart#wiki-addSeries)) as this will add it to the chart collection as well as constructing the object. And it will take care of some additional tasks such as mapping axes.
+<a name="constructor"></a>**dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, pieAxis, plotFunction, aggregateMethod, stacked)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Initialise the series object for a specific chart and some specific axes. While the series can be created using its constructor, it is advisable to use the factory method in the chart object ([addSeries](dimple.chart#wiki-addSeries)) as this will add it to the chart collection as well as constructing the object. And it will take care of some additional tasks such as mapping axes.
 
 - *chart (Required)*: The [dimple.chart](dimple.chart) object to which the series will be connected.  As well as the chart being passed here, it must also have this series in its [series](dimple.chart#wiki-series) collection.
 
