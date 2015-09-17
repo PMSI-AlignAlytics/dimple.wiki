@@ -2,7 +2,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 
 #####[Constructor](#section-constructor)#####
 
-- [dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateMethod, stacked)](#constructor "dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, plotFunction, aggregateMethod, stacked)")
+- [dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, pieAxis, plotFunction, aggregateMethod, stacked)](#constructor "dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, pieAxis, plotFunction, aggregateMethod, stacked)")
 
 #####[Properties](#section-properties)#####
 
@@ -48,6 +48,8 @@ This is where the magic happens!  Once you've created a chart and added a couple
 - *zAxis (Optional)*: The [axis](dimple.axis) used to determine the scaling of the datapoints in certain types of series.  This must be an axis which belongs to the passed chart and has its position property set to "z".
 
 - *colorAxis (Optional)*: The [axis](dimple.axis) used to determine the dynamic coloring of the datapoints in a series.  This must be an axis which belongs to the passed chart and has its position property set to "c".
+
+- *pieAxis (Optional)*: The [axis](dimple.axis) used for pie charts.
 
 - *plotFunction (Required)*: This should be one of the static objects from the [dimple.plot](dimple.plot) namespace.  This determines the way in which the series is rendered.
 
