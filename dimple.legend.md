@@ -56,7 +56,7 @@ A legend object rendering a display of series values against colors.
 Example:
 
 	// Set the legend to be 100 pixels high
-	myLegend.width = 100;
+	myLegend.height = 100;
 
 <a name="horizontalAlign"></a>**dimple.legend.horizontalAlign**: Accepted values are "left" and "right". This sets the horizontal positioning of the elements within the bounds defined.  This does not affect individual legend entries, which will always render with the key on the left and the text on the right.  As all elements are sized to the widest, the left edges of each element will always align even if this is set to right.
 
