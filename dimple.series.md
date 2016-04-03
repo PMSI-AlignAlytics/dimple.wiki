@@ -117,7 +117,7 @@ Example:
 
 Example:
 
-	// Set the series to render with heavy lines
+	// Set the series to render with line markers
 	mySeries.lineMarkers = true;
 
 <a name="lineWeight"></a>**dimple.series.lineWeight** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This is a numeric value used to determine the weight of the line in a line chart or area chart in pixels. By default this is set to 2 pixels.  This will not affect the outline weight of non-line type charts.
