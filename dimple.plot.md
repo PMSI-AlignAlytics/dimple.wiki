@@ -11,7 +11,7 @@ The plot objects are used by the renderer to create the series objects.  These a
 <a name="section-static-objects"></a>
 ### Static Objects ###
 
-<a name="area"></a>**dimple.plot.area** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/plot/area.js) - The bar renderer creates a filled line series.  This allows the creation of [area](http://d3simple.org/examples_viewer.html?id=areas_horizontal_stacked) charts.  It has the following attributes:
+<a name="area"></a>**dimple.plot.area** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/plot/area.js) - The bar renderer creates a filled line series.  This allows the creation of [area](http://dimplejs.org/examples_viewer.html?id=areas_horizontal_stacked) charts.  It has the following attributes:
 
 -	stacked: By default the area chart renders a stacked series, meaning values will stack against a category axis.  This can be overridden by setting the [stacked](dimple.series#wiki-stacked) property of the relevant series.
 
@@ -39,7 +39,7 @@ Example:
     myChart.addSeries("Brand", dimple.plot.area);
     myChart.draw();
 
-<a name="bar"></a>**dimple.plot.bar** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/plot/bar.js) - The bar renderer creates a rectangle series.  This allows the creation of [stacked](http://d3simple.org/examples_viewer.html?id=bars_vertical_stacked), [standard](http://d3simple.org/examples_viewer.html?id=bars_vertical) bar charts and [mekko](http://d3simple.org/examples_viewer.html?id=bars_vertical_mekko) charts.  It has the following attributes:
+<a name="bar"></a>**dimple.plot.bar** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/plot/bar.js) - The bar renderer creates a rectangle series.  This allows the creation of [stacked](http://dimplejs.org/examples_viewer.html?id=bars_vertical_stacked), [standard](http://dimplejs.org/examples_viewer.html?id=bars_vertical) bar charts and [mekko](http://dimplejs.org/examples_viewer.html?id=bars_vertical_mekko) charts.  It has the following attributes:
 
 -	stacked: By default the bar chart renders a stacked series, meaning values will stack against a category axis.  This can be overridden by setting the [stacked](dimple.series#wiki-stacked) property of the relevant series.
 
@@ -61,7 +61,7 @@ Example:
     myChart.addSeries("Brand", dimple.plot.bar);
     myChart.draw();
 
-<a name="bubble"></a>**dimple.plot.bubble** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/plot/bubble.js) - The bubble renderer creates a circular series.  This allows the creation of [scatter](http://d3simple.org/examples_viewer.html?id=scatter_standard), [bubble](http://d3simple.org/examples_viewer.html?id=bubbles_standard), [lollipop](http://d3simple.org/examples_viewer.html?id=bubbles_vertical_lollipop) and [matrix](http://d3simple.org/examples_viewer.html?id=bubbles_matrix) charts.  It has the following attributes:
+<a name="bubble"></a>**dimple.plot.bubble** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/plot/bubble.js) - The bubble renderer creates a circular series.  This allows the creation of [scatter](http://dimplejs.org/examples_viewer.html?id=scatter_standard), [bubble](http://dimplejs.org/examples_viewer.html?id=bubbles_standard), [lollipop](http://dimplejs.org/examples_viewer.html?id=bubbles_vertical_lollipop) and [matrix](http://dimplejs.org/examples_viewer.html?id=bubbles_matrix) charts.  It has the following attributes:
 
 -	non-stacked: By default the bubble chart renders a non-stacked series, meaning values will not stack against a category axis and each bubbles position against a measure axis is independent of other bubbles.  This can be overridden by setting the [stacked](dimple.series#wiki-stacked) property of the relevant series.
 
