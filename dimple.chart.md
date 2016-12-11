@@ -25,6 +25,7 @@ This is the fundamental object in dimple.  If you have a dimple implementation w
 #####[Methods](#section-methods)#####
 
 - [dimple.chart.addAxis(position, categoryFields, measure, timeField)](#addAxis)
+- [dimple.chart.addCategoryAxis(position, categoryFields)](#addCategoryAxis)
 - [dimple.chart.addColorAxis(measure, colors)](#addColorAxis)
 - [dimple.chart.addLegend(x, y, width, height, horizontalAlign, series)](#addLegend)
 - [dimple.chart.addMeasureAxis(position, measure)](#addMeasureAxis)
@@ -330,7 +331,7 @@ Example:
 	// Create a Red, Amber, Green scale on Sales Volume using slightly muted colors
 	myChart.addColorAxis("Sales Volume", ["#DA9694", "#FABF8F", "#C4D79B"])
 
-<a name="addCategoryAxis"></a>**dimple.chart.addCategoryAxis(position, measure)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addCategoryAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and one or two categoryFields and creates an ordinal axis for the given field(s).
+<a name="addCategoryAxis"></a>**dimple.chart.addCategoryAxis(position, categoryFields)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/chart/methods/addCategoryAxis.js) - Helper method *overloading* the [addAxis](#addAxis) method.  This takes just a position and one or two categoryFields and creates an ordinal axis for the given field(s).
 
 - *position (Required)*: Either a string value indicating the positioning of the axis or a reference to another axis. If a string is passed it must be one of the following values:
 	
