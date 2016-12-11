@@ -6,6 +6,7 @@ This is where the magic happens!  Once you've created a chart and added a couple
 
 #####[Properties](#section-properties)#####
 
+- [dimple.series.afterDraw](#afterDraw)
 - [dimple.series.aggregate](#aggregate)
 - [dimple.series.barGap](#barGap)
 - [dimple.series.c](#c)
@@ -72,6 +73,28 @@ Example:
 
 <a name="section-properties"></a> 
 ### Properties ###
+
+<a name="afterDraw"></a>**dimple.series.afterDraw(shape, data)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This is a callback function called after this series is drawn. Very useful in customizing the default visualization of the series shape.
+
+- *shape*: d3 selector of the series element.
+
+- *data*: Data passed to this chart.
+
+Example:
+
+	// See the example at: http://dimplejs.org/advanced_examples_viewer.html?id=advanced_bar_labels
+	var s = myChart.addSeries("Owner", dimple.plot.bar);
+	s.afterDraw = function (shape, data) {
+		// Get the shape as a d3 selection
+		var s = d3.select(shape),
+		rect = {
+			x: parseFloat(s.attr("x")),
+			y: parseFloat(s.attr("y")),
+			width: parseFloat(s.attr("width")),
+			height: parseFloat(s.attr("height"))
+		};
+		// ....
+	};
 
 <a name="aggregate"></a>**dimple.series.aggregate** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This should be one of the static objects from the [dimple.aggregateMethod](dimple.aggregateMethod) namespace.  This determines the way in which data values are aggregated when calculating the series.
 
