@@ -35,8 +35,8 @@ A chart can include as many axes as are required. Only the first 2 x-axes and th
 
 #####[Methods](#section-methods)#####
 
-- [dimple.series.addGroupOrderRule(ordering, desc)](#addGroupOrderRule)
-- [dimple.series.addOrderRule(ordering, desc)](#addOrderRule)
+- [dimple.axis.addGroupOrderRule(ordering, desc)](#addGroupOrderRule)
+- [dimple.axis.addOrderRule(ordering, desc)](#addOrderRule)
 
 <a name="section-constructor"></a> 
 ### Constructor ###
