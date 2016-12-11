@@ -19,6 +19,8 @@ This is where the magic happens!  Once you've created a chart and added a couple
 - [dimple.series.plotFunction](#plotFunction)
 - [dimple.series.shapes](#shapes)
 - [dimple.series.stacked](#stacked)
+- [dimple.series.tooltipFontSize](#tooltipFontSize)
+- [dimple.series.tooltipFontFamily](#tooltipFontFamily)
 - [dimple.series.x](#x)
 - [dimple.series.y](#y)
 - [dimple.series.z](#z)
@@ -196,6 +198,16 @@ Example:
 	// Set the z-axis of the series
 	var yAxis = myChart.addMeasureAxis("z", "Sales Volume");
 	mySeries.z = zAxis;
+
+<a name="tooltipFontSize"></a>**dimple.series.tooltipFontSize** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This is `10px` by default, any valid CSS font-size string is valid here.
+
+	// Set tooltip font size
+	mySeries.tooltipFontSize = "14px";
+
+<a name="tooltipFontFamily"></a>**dimple.series.tooltipFontFamily** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - This is `sans-serif` by default, any CSS font-family is valid here.  Changing this will override the font used for series tooltip.
+
+	// Use a serif font instead of default sans-serif
+	mySeries.tooltipFontFamily = "serif";
 
 <a name="section-methods"></a>
 ### Methods ###
