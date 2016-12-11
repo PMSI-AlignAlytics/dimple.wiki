@@ -11,7 +11,9 @@ This is where the magic happens!  Once you've created a chart and added a couple
 - [dimple.series.c](#c)
 - [dimple.series.categoryFields](#categoryFields)
 - [dimple.series.chart](#chart)
+- [dimple.series.clusterBarGap](#clusterBarGap)
 - [dimple.series.data](#data)
+- [dimple.series.interpolation](#interpolation)
 - [dimple.series.lineMarkers](#lineMarkers)
 - [dimple.series.lineWeight](#lineWeight)
 - [dimple.series.plotFunction](#plotFunction)
@@ -112,6 +114,21 @@ Example:
 	var mySeries = myChart.addSeries("Brand", dimple.plot.bar);
 	// Get myChart via the series
 	console.log(mySeries.chart);
+
+<a name="clusterBarGap"></a>**dimple.series.clusterBarGap** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - To be documented.
+
+Example:
+
+	// To be documented
+
+<a name="interpolation"></a>**dimple.series.interpolation** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - The series.interpolation property allows line interpolations to be applied to both the area and line charts. In addition to all the standard d3 interpolations, dimple also supports a custom interpolation called `step`. It uses d3's 'step-after' interpolation but shifts it and fills in some points to create a nicer stepped chart.
+
+Example:
+
+	// See example at: http://dimplejs.org/examples_viewer.html?id=steps_horizontal
+	var s = myChart.addSeries(null, dimple.plot.line);
+	s.interpolation = "step";
+	myChart.draw();
 
 <a name="lineMarkers"></a>**dimple.series.lineMarkers** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/objects/series/begin.js) - Adds markers to the data points on a line type chart (including area charts).  By default this value is false.
 
