@@ -301,7 +301,7 @@ Example:
 
 - *returns ([dimple.axis](dimple.axis))*: The newly added axis.
 
-The other possible parameter combination not discussed above is to provide both categoryFields and a measure.  E.g. `.addAxis("x", "Brand", "Sales Volume")`. This will create a scaled ordinal axis for charts such as a [Mekko](http://d3simple.org/examples_viewer.html?id=bars_vertical_mekko).
+The other possible parameter combination not discussed above is to provide both categoryFields and a measure.  E.g. `.addAxis("x", "Brand", "Sales Volume")`. This will create a scaled ordinal axis for charts such as a [Mekko](http://dimplejs.org/examples_viewer.html?id=bars_vertical_mekko).
 
 Example:
 
