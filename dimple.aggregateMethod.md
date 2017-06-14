@@ -1,6 +1,6 @@
 The aggregate methods are exposed to allow specific aggregations of the data.  By default the data will be summed. A custom aggregation method could be created and passed in place of these methods if it conforms to the parameter signature used by the methods below:
 
-#####[Static Methods](#section-static-methods)#####
+##### [Static Methods](#section-static-methods) #####
 
 - [dimple.aggregateMethod.avg(lhs, lhsCount, rhs, rhsCount)](#avg)
 - [dimple.aggregateMethod.count(lhs, lhsCount, rhs, rhsCount)](#count)
