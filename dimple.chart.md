@@ -1,10 +1,10 @@
 This is the fundamental object in dimple.  If you have a dimple implementation which doesn't include it, you're doing something wrong - but don't worry, you came to the right place!
 
-#####[Constructor](#section-constructor)#####
+##### [Constructor](#section-constructor) #####
 
 - [dimple.chart(svg, data)](#constructor)
 
-#####[Properties](#section-properties)#####
+##### [Properties](#section-properties) #####
 
 - [dimple.chart.axes](#axes)
 - [dimple.chart.customClassList](#customClassList)
