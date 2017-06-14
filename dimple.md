@@ -1,6 +1,6 @@
 This is the root object, it has no constructor, it's methods are static helper methods which might assist in extending the base functionality of dimple.  They are all independent of each other.
 
-#####[Static Methods](#section-static-methods)#####
+##### [Static Methods](#section-static-methods) #####
 
 - [dimple.filterData(data, field, filterValues)](#filterData)
 - [dimple.getUniqueValues(data, fields)](#getUniqueValues)
