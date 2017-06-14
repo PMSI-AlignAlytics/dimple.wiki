@@ -1,10 +1,10 @@
 A chart can include as many axes as are required. Only the first 2 x-axes and the first 2 y-axes will render, however more axes may be added and used for positioning series.
 
-#####[Constructor](#section-constructor)#####
+##### [Constructor](#section-constructor) #####
 
 - [dimple.axis(chart, position, categoryFields, measure, timeField)](#constructor)
 
-#####[Properties](#section-properties)#####
+##### [Properties](#section-properties) #####
 
 - [dimple.axis.categoryFields](#categoryFields)
 - [dimple.axis.chart](#chart)
@@ -33,7 +33,7 @@ A chart can include as many axes as are required. Only the first 2 x-axes and th
 - [dimple.axis.timeInterval](#timeInterval) 
 - [dimple.axis.useLog](#useLog)
 
-#####[Methods](#section-methods)#####
+##### [Methods](#section-methods) #####
 
 - [dimple.axis.addGroupOrderRule(ordering, desc)](#addGroupOrderRule)
 - [dimple.axis.addOrderRule(ordering, desc)](#addOrderRule)
