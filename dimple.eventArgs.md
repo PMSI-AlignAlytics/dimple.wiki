@@ -1,10 +1,10 @@
 The dimple.eventArgs object is created by any dimple event and passed to the event handler.  It contains some useful information about both the data and the shapes involved in the event.
 
-#####[Constructor](#section-constructor)#####
+##### [Constructor](#section-constructor) #####
 
 - [dimple.eventArgs()](#constructor)
 
-#####[Properties](#section-properties)#####
+##### [Properties](#section-properties) #####
 
 - [dimple.eventArgs.seriesValue](#seriesValue)
 - [dimple.eventArgs.xValue](#xValue)
