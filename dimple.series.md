@@ -1,10 +1,10 @@
 This is where the magic happens!  Once you've created a chart and added a couple of axes (or more).  It's time to draw something on it, and that's what the series does.  Formally speaking, a series ties 2 or more axes together and renders a graphic.
 
-#####[Constructor](#section-constructor)#####
+##### [Constructor](#section-constructor) #####
 
 - [dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, pieAxis, plotFunction, aggregateMethod, stacked)](#constructor "dimple.series(chart, categoryFields, xAxis, yAxis, zAxis, colorAxis, pieAxis, plotFunction, aggregateMethod, stacked)")
 
-#####[Properties](#section-properties)#####
+##### [Properties](#section-properties) #####
 
 - [dimple.series.afterDraw](#afterDraw)
 - [dimple.series.aggregate](#aggregate)
