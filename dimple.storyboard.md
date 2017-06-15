@@ -1,10 +1,10 @@
 A storyboard uses one or more category dimensions to create an animation.  For example creating a storyboard by "Month" on a year of sales data will create 12 frames. You may use the storyboard methods to change frames manually but by default the chart will iterate through the data points automatically.
 
-#####[Constructor](#section-constructor)#####
+##### [Constructor](#section-constructor) #####
 
 - [dimple.storyboard(chart, categoryFields)](#constructor)
 
-#####[Properties](#section-properties)#####
+##### [Properties](#section-properties) #####
 
 - [dimple.storyboard.autoplay](#autoplay)
 - [dimple.storyboard.categoryFields](#categoryFields)
