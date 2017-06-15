@@ -1,7 +1,7 @@
 The plot objects are used by the renderer to create the series objects.  These are static objects which do not need to be initialised by calling code.  They are not intended for manipulation within external code and are provided as a way to set the renderer for a series, while allowing expert users to pass in custom renderers should they wish.  The structure of all objects is the same and must be replicated by any custom versions.  To understand the structure required please see the code links below.
 
 
-#####[Static Objects](#section-static-objects)#####
+##### [Static Objects](#section-static-objects) #####
 
 - [dimple.plot.area](#area) 
 - [dimple.plot.bar](#bar)
