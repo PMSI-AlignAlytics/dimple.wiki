@@ -1,10 +1,10 @@
 The color object is a simple wrapper for determining complimenting colors.  It contains a fill and a stroke color which can be applied to a series.
 
-#####[Constructor](#section-constructor)#####
+##### [Constructor](#section-constructor) #####
 
 - [dimple.color(fill, stroke, opacity)](#constructor)
 
-#####[Properties](#section-properties)#####
+##### [Properties](#section-properties) #####
 
 - [dimple.color.fill](#fill)
 - [dimple.color.stroke](#stroke)
