@@ -1,10 +1,10 @@
 A legend object rendering a display of series values against colors.
 
-#####[Constructor](#section-constructor)#####
+##### [Constructor](#section-constructor) #####
 
 - [dimple.legend(chart, x, y, width, height, horizontalAlign, series)](#constructor)
 
-#####[Properties](#section-properties)#####
+##### [Properties](#section-properties) #####
 
 - [dimple.legend.chart](#chart)
 - [dimple.legend.fontSize](#fontSize)
