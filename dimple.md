@@ -9,7 +9,7 @@ This is the root object, it has no constructor, it's methods are static helper m
 <a name="section-static-methods"></a> 
 ### Static Methods ###
 
-<a name="filterData"></a>**dimple.filterData(data, field, filterValues)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/methods/filterData.js) - Filter a passed data set.  This is a very limited method which simply filters a JSON dataset for some specific values.  We are in two minds as to whether this should be in dimple but it can be quite helpful for quick operations.  dimple is not primarily about data manipulation and if you wish to do anything complex we highly recommend using [miso](http://misoproject.com/dataset).
+<a name="filterData"></a>**dimple.filterData(data, field, filterValues)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/methods/filterData.js) - Filter a passed data set.  This is a very limited method which simply filters a JSON dataset for some specific values.  We are in two minds as to whether this should be in dimple but it can be quite helpful for quick operations.  dimple is not primarily about data manipulation and if you wish to do anything complex we highly recommend using [miso](https://github.com/misoproject/dataset).
 
 - *data (Required)*: A JSON Dataset to be filtered.
 
