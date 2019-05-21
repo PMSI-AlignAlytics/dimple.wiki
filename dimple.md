@@ -13,7 +13,7 @@ This is the root object, it has no constructor, it's methods are static helper m
 
 - *data (Required)*: A JSON Dataset to be filtered.
 
-- *field (Required)*: A field from the dataset to by which to filter.  Only 1 field can be filtered by this method however the fields can be chained to filter by multiple values.  As mentioned above, if you are doing data manipulation please try out [miso](http://misoproject.com/dataset).
+- *field (Required)*: A field from the dataset to by which to filter.  Only 1 field can be filtered by this method however the fields can be chained to filter by multiple values.  As mentioned above, if you are doing data manipulation please try out [miso](https://github.com/misoproject/dataset).
 
 - *filterValues (Required)*: One or more values by which to filter the dataset.  Only rows whose values in the field column match one of the filter values passed will be returned.  This can be either a single value or an array of values.
 
@@ -40,7 +40,7 @@ Example:
 	var coolAndHipData = dimple.filterData(dimple.filterData(myData, "Brand", "Coolio"), "Region", "Hipsville"); // Row 1 only
 
 
-<a name="getUniqueValues"></a>**dimple.getUniqueValues(data, fields)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/methods/getUniqueValues.js) - Return a grouped dataset of just unique values for the passed fields.  As with [filterData](#filterData) this has a questionable place in dimple but can be useful for certain operations and is required internally for dimple so may as well be exposed.  dimple is not primarily about data manipulation and if you wish to do anything complex we highly recommend using [miso](http://misoproject.com/dataset).
+<a name="getUniqueValues"></a>**dimple.getUniqueValues(data, fields)** [ [code]](/PMSI-AlignAlytics/dimple/blob/master/src/methods/getUniqueValues.js) - Return a grouped dataset of just unique values for the passed fields.  As with [filterData](#filterData) this has a questionable place in dimple but can be useful for certain operations and is required internally for dimple so may as well be exposed.  dimple is not primarily about data manipulation and if you wish to do anything complex we highly recommend using [miso](https://github.com/misoproject/dataset).
 
 - *data (Required)*: A JSON Dataset to be filtered.
 
